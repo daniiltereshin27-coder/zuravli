@@ -1,0 +1,62 @@
+[
+  {
+    "scene": "V01",
+    "begin": 0,
+    "end": 93
+  },
+  {
+    "scene": "T01",
+    "clip": "T01-1-smooth",
+    "begin": 1,
+    "end": 111
+  },
+  {
+    "scene": "V02",
+    "begin": 93,
+    "end": 156
+  },
+  {
+    "scene": "T02",
+    "clip": "T02-1",
+    "begin": 1,
+    "end": 95
+  },
+  {
+    "scene": "V03",
+    "begin": 156,
+    "end": 219
+  },
+  {
+    "scene": "T03",
+    "clip": "T03-2-smooth",
+    "begin": 1,
+    "end": 108
+  },
+  {
+    "scene": "V04",
+    "begin": 219,
+    "end": 273
+  },
+  {
+    "scene": "T04",
+    "clip": "T04-1-smooth",
+    "begin": 1,
+    "end": 98
+  },
+  {
+    "scene": "V05",
+    "begin": 273,
+    "end": 333
+  },
+  {
+    "scene": "T05",
+    "clip": "T05-1",
+    "begin": 1,
+    "end": 95
+  },
+  {
+    "scene": "V06",
+    "begin": 333,
+    "end": 387
+  }
+]

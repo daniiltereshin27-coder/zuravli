@@ -1,0 +1,11 @@
+{
+  "model": "kling3_0",
+  "mode": "pro",
+  "duration": 4,
+  "credits": {
+    "entry": 7,
+    "rinse": 7,
+    "drying": 7,
+    "polish": 7
+  }
+}

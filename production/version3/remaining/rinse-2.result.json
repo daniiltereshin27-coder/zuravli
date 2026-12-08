@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-11-05T11:49:57.098759Z",
+  "display_name": "Kling v3.0",
+  "id": "17b03d27-ccf8-47d7-8ded-285293bc7156",
+  "job_type": "kling3_0",
+  "min_result_url": null,
+  "params": {
+    "aspect_ratio": "16:9",
+    "cfg_scale": 0.5,
+    "duration": 4,
+    "enhance_prompt": false,
+    "height": 1080,
+    "kling_element_ids": [],
+    "kling_elements": [],
+    "medias": [
+      {
+        "data": {
+          "id": "8f71eeb6-778a-4d36-a6ae-6ceb82d95764",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/8f71eeb6-778a-4d36-a6ae-6ceb82d95764.png"
+        },
+        "role": "start_image"
+      }
+    ],
+    "mode": "pro",
+    "multi_prompt": [],
+    "multi_shot_mode": "custom",
+    "multi_shots": false,
+    "prompt": "Same fixed overhead camera and identical wide shot as the reference, real-time documentary recording of this exact car wash. The grey sedan is stationary. Two people in the same charcoal uniforms stay on their respective sides. Watch the pressure washer operator at the left: right hand holds the trigger, left hand steadies the barrel. He places his leading shoe, bends that knee a little, then pivots at the shoulders to rinse one SHORT patch on the near half of the hood at an oblique angle. No reaching across the whole car. A fine translucent water fan stays connected to the tip. Scattered little white flecks break up individually and trickle toward the adjacent fender; the hood paint remains visible through the water. Only the impact patch changes. Gravity carries runoff down the side. No solid white arc, no new foam, no spray over the far edge. Across the bay his colleague checks the wet floor before taking one small, clearly planted step, then looks back to the car. Unhurried, independent timing. Hold the geometry, floor lines, reflections, parked wheels and camera perfectly steady.",
+    "reference_elements": [],
+    "sound": "off",
+    "width": 1920
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_114957_17b03d27-ccf8-47d7-8ded-285293bc7156.mp4",
+  "status": "completed",
+  "thumbnail_url": "https://cdn.higgsfield.ai/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_114957_17b03d27-ccf8-47d7-8ded-285293bc7156_thumbnail.webp"
+}

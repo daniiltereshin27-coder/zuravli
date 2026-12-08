@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-11-05T09:02:09.464874Z",
+  "display_name": "Kling v3.0",
+  "id": "b0dac632-9ded-4af6-92d4-c1badba0549a",
+  "job_type": "kling3_0",
+  "min_result_url": null,
+  "params": {
+    "aspect_ratio": "16:9",
+    "cfg_scale": 0.5,
+    "duration": 4,
+    "enhance_prompt": false,
+    "height": 720,
+    "kling_element_ids": [],
+    "kling_elements": [],
+    "medias": [
+      {
+        "data": {
+          "id": "9775c327-7b40-416d-b928-8841382114bf",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/9775c327-7b40-416d-b928-8841382114bf.png"
+        },
+        "role": "start_image"
+      },
+      {
+        "data": {
+          "id": "94261e78-7b0d-49ce-86ef-05df29f96ba2",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/94261e78-7b0d-49ce-86ef-05df29f96ba2.png"
+        },
+        "role": "end_image"
+      }
+    ],
+    "mode": "std",
+    "multi_prompt": [],
+    "multi_shot_mode": "custom",
+    "multi_shots": false,
+    "prompt": "Surveillance footage, single unbroken overhead recording in real time, 4 seconds. Continue the motion from frame one. Keep every original tile and both workers in view. Left worker releases the trigger immediately. He visibly bends his knees and sets the pressure wand down next to his left shoe beside the drain, so his body briefly hides his hands. Still crouching he grasps the white folded towel beside that shoe. He visibly straightens up, unfolds the towel and rests it on the hood. The other worker bends to collect his own cloth. The runoff streams into the grates steadily for the entire take and remaining suds thin gradually. Locked exposure. Camera and car bolted in place. Absolutely continuous body trajectories and time, no skipped instant, no edit. Reach the supplied final pose through intermediate movements.",
+    "reference_elements": [],
+    "sound": "off",
+    "width": 1280
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_090209_b0dac632-9ded-4af6-92d4-c1badba0549a.mp4",
+  "status": "completed",
+  "thumbnail_url": "https://cdn.higgsfield.ai/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_090209_b0dac632-9ded-4af6-92d4-c1badba0549a_thumbnail.webp"
+}

@@ -1,0 +1,172 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'production/clips/V01.mp4':
+  Metadata:
+    minor_version   : 512
+    major_brand     : isom
+    compatible_brands: isomiso2avc1mp41
+    AIGC            : {"Label":"1","ContentProducer":"kling","ProduceID":"KLingMuse_77b3f81a-0e93-4f11-ab67-97416595f6d3","ReservedCode1":null,"ContentPropagator":"kling","PropagateID":"KLingMuse_77b3f81a-0e93-4f11-ab67-97416595f6d3","ReservedCode2":null}
+    encoder         : Lavf60.16.100
+  Duration: 00:00:04.04, start: 0.000000, bitrate: 4433 kb/s
+  Stream #0:0(und): Video: h264 (Main) (avc1 / 0x31637661), yuv420p, 1280x720, 4430 kb/s, 24 fps, 24 tbr, 12288 tbn, 48 tbc (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc60.31.102 h264_slapi
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from 'production/clips/V02.mp4':
+  Metadata:
+    minor_version   : 512
+    major_brand     : isom
+    compatible_brands: isomiso2avc1mp41
+    AIGC            : {"Label":"1","ContentProducer":"kling","ProduceID":"KLingMuse_6f385ad4-2aef-4dd5-ba29-797bf7cb7fd0","ReservedCode1":null,"ContentPropagator":"kling","PropagateID":"KLingMuse_6f385ad4-2aef-4dd5-ba29-797bf7cb7fd0","ReservedCode2":null}
+    encoder         : Lavf60.16.100
+  Duration: 00:00:04.04, start: 0.000000, bitrate: 5782 kb/s
+  Stream #1:0(und): Video: h264 (Main) (avc1 / 0x31637661), yuv420p, 1280x720, 5779 kb/s, 24 fps, 24 tbr, 12288 tbn, 48 tbc (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc60.31.102 h264_slapi
+Input #2, mov,mp4,m4a,3gp,3g2,mj2, from 'production/clips/V03.mp4':
+  Metadata:
+    minor_version   : 512
+    major_brand     : isom
+    compatible_brands: isomiso2avc1mp41
+    AIGC            : {"Label":"1","ContentProducer":"kling","ProduceID":"KLingMuse_a989da48-e036-434b-a523-7785432834e8","ReservedCode1":null,"ContentPropagator":"kling","PropagateID":"KLingMuse_a989da48-e036-434b-a523-7785432834e8","ReservedCode2":null}
+    encoder         : Lavf60.16.100
+  Duration: 00:00:04.04, start: 0.000000, bitrate: 7231 kb/s
+  Stream #2:0(und): Video: h264 (Main) (avc1 / 0x31637661), yuv420p, 1280x720, 7228 kb/s, 24 fps, 24 tbr, 12288 tbn, 48 tbc (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc60.31.102 h264_slapi
+Input #3, mov,mp4,m4a,3gp,3g2,mj2, from 'production/clips/V04.mp4':
+  Metadata:
+    minor_version   : 512
+    major_brand     : isom
+    compatible_brands: isomiso2avc1mp41
+    AIGC            : {"Label":"1","ContentProducer":"kling","ProduceID":"KLingMuse_b2089ba7-3e35-402a-94be-16158295e123","ReservedCode1":null,"ContentPropagator":"kling","PropagateID":"KLingMuse_b2089ba7-3e35-402a-94be-16158295e123","ReservedCode2":null}
+    encoder         : Lavf60.16.100
+  Duration: 00:00:04.04, start: 0.000000, bitrate: 4761 kb/s
+  Stream #3:0(und): Video: h264 (Main) (avc1 / 0x31637661), yuv420p, 1280x720, 4758 kb/s, 24 fps, 24 tbr, 12288 tbn, 48 tbc (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc60.31.102 h264_slapi
+Input #4, mov,mp4,m4a,3gp,3g2,mj2, from 'production/clips/V05.mp4':
+  Metadata:
+    minor_version   : 512
+    major_brand     : isom
+    compatible_brands: isomiso2avc1mp41
+    AIGC            : {"Label":"1","ContentProducer":"kling","ProduceID":"KLingMuse_c10b4c52-5b71-4ed1-a5b8-0c1f65868c15","ReservedCode1":null,"ContentPropagator":"kling","PropagateID":"KLingMuse_c10b4c52-5b71-4ed1-a5b8-0c1f65868c15","ReservedCode2":null}
+    encoder         : Lavf60.16.100
+  Duration: 00:00:04.04, start: 0.000000, bitrate: 4557 kb/s
+  Stream #4:0(und): Video: h264 (Main) (avc1 / 0x31637661), yuv420p, 1280x720, 4554 kb/s, 24 fps, 24 tbr, 12288 tbn, 48 tbc (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc60.31.102 h264_slapi
+[png_pipe @ 0x10f853c00] Stream #0: not enough frames to estimate rate; consider increasing probesize
+Input #5, png_pipe, from 'production/frames/07-finish.png':
+  Duration: N/A, bitrate: N/A
+  Stream #5:0: Video: png, rgb24(pc), 1664x936 [SAR 2834:2834 DAR 16:9], 24 fps, 24 tbr, 24 tbn, 24 tbc
+Stream mapping:
+  Stream #0:0 (h264) -> trim
+  Stream #1:0 (h264) -> trim
+  Stream #2:0 (h264) -> trim
+  Stream #3:0 (h264) -> trim
+  Stream #4:0 (h264) -> trim
+  Stream #5:0 (png) -> trim
+  concat -> Stream #0:0 (libx264)
+Press [q] to stop, [?] for help
+[libx264 @ 0x130847000] using SAR=1/1
+[libx264 @ 0x130847000] using cpu capabilities: ARMv8 NEON
+[libx264 @ 0x130847000] profile High, level 3.1, 4:2:0, 8-bit
+[libx264 @ 0x130847000] 264 - core 161 - H.264/MPEG-4 AVC codec - Copyleft 2003-2020 - http://www.videolan.org/x264.html - options: cabac=1 ref=5 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=8 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=2 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=16 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=3 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=24 scenecut=40 intra_refresh=0 rc_lookahead=50 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to 'production/assembled.mp4':
+  Metadata:
+    minor_version   : 512
+    major_brand     : isom
+    compatible_brands: isomiso2avc1mp41
+    AIGC            : {"Label":"1","ContentProducer":"kling","ProduceID":"KLingMuse_77b3f81a-0e93-4f11-ab67-97416595f6d3","ReservedCode1":null,"ContentPropagator":"kling","PropagateID":"KLingMuse_77b3f81a-0e93-4f11-ab67-97416595f6d3","ReservedCode2":null}
+    encoder         : Lavf58.76.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(progressive), 1280x720 [SAR 1:1 DAR 16:9], q=2-31, 24 fps, 12288 tbn (default)
+    Metadata:
+      encoder         : Lavc58.134.100 libx264
+    Side data:
+      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=    1 fps=0.0 q=0.0 size=       0kB time=00:00:00.00 bitrate=N/A speed=   0x    frame=  122 fps=0.0 q=23.0 size=     512kB time=00:00:02.04 bitrate=2054.5kbits/s speed=3.48x    frame=  192 fps=176 q=23.0 size=    1280kB time=00:00:04.95 bitrate=2114.8kbits/s speed=4.56x    frame=  254 fps=160 q=23.0 size=    2304kB time=00:00:07.54 bitrate=2502.7kbits/s speed=4.74x    frame=  322 fps=154 q=23.0 size=    3072kB time=00:00:10.37 bitrate=2425.6kbits/s speed=4.96x    frame=  383 fps=148 q=23.0 size=    3840kB time=00:00:12.91 bitrate=2435.4kbits/s speed=4.98x    [mp4 @ 0x130845e00] Starting second pass: moving the moov atom to the beginning of the file
+frame=  396 fps=136 q=-1.0 Lsize=    4316kB time=00:00:16.37 bitrate=2159.0kbits/s speed=5.61x    
+video:4311kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.104040%
+[libx264 @ 0x130847000] frame I:4     Avg QP:11.43  size:174412
+[libx264 @ 0x130847000] frame P:247   Avg QP:14.17  size: 14189
+[libx264 @ 0x130847000] frame B:145   Avg QP:19.01  size:  1459
+[libx264 @ 0x130847000] consecutive B-frames: 44.4% 19.2%  3.0% 33.3%
+[libx264 @ 0x130847000] mb I  I16..4: 23.6% 45.8% 30.6%
+[libx264 @ 0x130847000] mb P  I16..4:  1.2%  0.6%  0.3%  P16..4: 44.5%  8.4%  6.2%  0.0%  0.0%    skip:38.7%
+[libx264 @ 0x130847000] mb B  I16..4:  0.0%  0.0%  0.0%  B16..8: 27.1%  1.3%  0.3%  direct: 0.6%  skip:70.6%  L0:33.4% L1:63.5% BI: 3.1%
+[libx264 @ 0x130847000] 8x8 transform intra:36.7% inter:26.4%
+[libx264 @ 0x130847000] direct mvs  spatial:97.9% temporal:2.1%
+[libx264 @ 0x130847000] coded y,uvDC,uvAC intra: 94.1% 71.8% 49.8% inter: 16.0% 11.2% 0.9%
+[libx264 @ 0x130847000] i16 v,h,dc,p: 11% 12% 59% 18%
+[libx264 @ 0x130847000] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 18% 14% 19%  7%  8%  9%  7%  9% 10%
+[libx264 @ 0x130847000] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 22% 12% 18%  7%  8%  9%  7%  8%  9%
+[libx264 @ 0x130847000] i8c dc,h,v,p: 51% 23% 22%  4%
+[libx264 @ 0x130847000] Weighted P-Frames: Y:1.2% UV:0.0%
+[libx264 @ 0x130847000] ref P L0: 85.6%  5.6%  5.4%  1.7%  1.1%  0.7%  0.0%
+[libx264 @ 0x130847000] ref B L0: 94.1%  4.7%  1.0%  0.2%
+[libx264 @ 0x130847000] ref B L1: 96.1%  3.9%
+[libx264 @ 0x130847000] kb/s:2140.12
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'production/assembled.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf58.76.100
+  Duration: 00:00:16.50, start: 0.000000, bitrate: 2142 kb/s
+  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p, 1280x720 [SAR 1:1 DAR 16:9], 2140 kb/s, 24 fps, 24 tbr, 12288 tbn, 48 tbc (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0x130310000] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to 'production/entry.png':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf58.76.100
+  Stream #0:0(und): Video: png, rgb24(pc, progressive), 1280x720 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 24 fps, 24 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc58.134.100 png
+frame=    1 fps=0.0 q=0.0 size=N/A time=00:00:00.00 bitrate=N/A speed=   0x    frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.04 bitrate=N/A speed=0.68x    
+video:593kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'production/assembled.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf58.76.100
+  Duration: 00:00:16.50, start: 0.000000, bitrate: 2142 kb/s
+  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p, 1280x720 [SAR 1:1 DAR 16:9], 2140 kb/s, 24 fps, 24 tbr, 12288 tbn, 48 tbc (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0x148008000] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to 'production/finish.png':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf58.76.100
+  Stream #0:0(und): Video: png, rgb24(pc, progressive), 1280x720 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 24 fps, 24 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc58.134.100 png
+frame=    1 fps=0.0 q=0.0 size=N/A time=00:00:00.00 bitrate=N/A speed=   0x    frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.08 bitrate=N/A speed=0.708x    
+video:893kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown

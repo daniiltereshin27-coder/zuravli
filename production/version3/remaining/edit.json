@@ -1,0 +1,6 @@
+{
+  "entry": {"take":"entry","in":0,"frames":93},
+  "rinse": {"take":"rinse-2","in":0,"frames":63},
+  "drying": {"take":"drying","in":1.25,"frames":54},
+  "polish": {"take":"polish","in":1.375,"frames":60}
+}

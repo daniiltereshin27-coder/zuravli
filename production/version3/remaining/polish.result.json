@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-11-05T11:41:48.037708Z",
+  "display_name": "Kling v3.0",
+  "id": "9ae6091e-40ad-44cf-a226-c8032a18bcc5",
+  "job_type": "kling3_0",
+  "min_result_url": null,
+  "params": {
+    "aspect_ratio": "16:9",
+    "cfg_scale": 0.5,
+    "duration": 4,
+    "enhance_prompt": false,
+    "height": 1080,
+    "kling_element_ids": [],
+    "kling_elements": [],
+    "medias": [
+      {
+        "data": {
+          "id": "971daa71-c2f5-44c8-aad9-a0f640ec8367",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/971daa71-c2f5-44c8-aad9-a0f640ec8367.png"
+        },
+        "role": "start_image"
+      }
+    ],
+    "mode": "pro",
+    "multi_prompt": [],
+    "multi_shot_mode": "custom",
+    "multi_shots": false,
+    "prompt": "A single real-time documentary take photographed by a fixed overhead camera in the reference wash bay. Preserve the graphite sedan, precisely the tile grid, light reflections, original wide composition, the two individual workers, proportions and uniforms. Keep the camera fixed. Everyday, economical movements with different timing for each worker. Boots grip the tile, hands maintain their grip, and bodies cast contact shadows. The operator holds the same dual-action machine with two hands, one on the head and one on the rear grip. He leans through his front knee and guides the pad one hand-width across the hood at a steady detailing pace. The pad stays flat and visibly compressed on painted metal; the cable trails behind his hip. The worker at the opposite rear panel separately finishes one microfiber pass and tilts his head to check the reflection. No wax clouds or sparks. Preserve the source anatomy, accessories, and panel lines throughout.",
+    "reference_elements": [],
+    "sound": "off",
+    "width": 1920
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_114148_9ae6091e-40ad-44cf-a226-c8032a18bcc5.mp4",
+  "status": "completed",
+  "thumbnail_url": "https://cdn.higgsfield.ai/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_114148_9ae6091e-40ad-44cf-a226-c8032a18bcc5_thumbnail.webp"
+}

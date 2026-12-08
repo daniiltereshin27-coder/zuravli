@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-11-05T08:48:32.009589Z",
+  "display_name": "Kling v3.0",
+  "id": "fad82d78-29c0-4cb7-8686-3bcc7a21be85",
+  "job_type": "kling3_0",
+  "min_result_url": null,
+  "params": {
+    "aspect_ratio": "16:9",
+    "cfg_scale": 0.5,
+    "duration": 4,
+    "enhance_prompt": false,
+    "height": 720,
+    "kling_element_ids": [],
+    "kling_elements": [],
+    "medias": [
+      {
+        "data": {
+          "id": "b700a240-8318-4742-a45f-efb5381192a5",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/b700a240-8318-4742-a45f-efb5381192a5.png"
+        },
+        "role": "start_image"
+      }
+    ],
+    "mode": "std",
+    "multi_prompt": [],
+    "multi_shot_mode": "custom",
+    "multi_shots": false,
+    "prompt": "Locked ceiling-mounted overhead camera. The car remains parked and unchanged. The worker at the left front fender gently draws the microfiber drying towel across a short section of the painted hood with both hands. The worker at the right rear quarter makes one small careful wiping pass. Their feet stay on the floor and the cloths stay in contact with the car. The last small water beads disappear only along the wiped areas. Calm realistic human movement, stable framing and lighting, continuous shot. No camera drift, zoom, edits, graphics or lettering. Maintain the supplied framing.",
+    "reference_elements": [],
+    "sound": "off",
+    "width": 1280
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_084832_fad82d78-29c0-4cb7-8686-3bcc7a21be85.mp4",
+  "status": "completed",
+  "thumbnail_url": "https://cdn.higgsfield.ai/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_084832_fad82d78-29c0-4cb7-8686-3bcc7a21be85_thumbnail.webp"
+}

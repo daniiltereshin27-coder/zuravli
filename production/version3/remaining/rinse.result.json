@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-11-05T11:41:39.608916Z",
+  "display_name": "Kling v3.0",
+  "id": "417ce1d6-05e9-430f-8128-81cbf4ac74ca",
+  "job_type": "kling3_0",
+  "min_result_url": null,
+  "params": {
+    "aspect_ratio": "16:9",
+    "cfg_scale": 0.5,
+    "duration": 4,
+    "enhance_prompt": false,
+    "height": 1080,
+    "kling_element_ids": [],
+    "kling_elements": [],
+    "medias": [
+      {
+        "data": {
+          "id": "07b5a9d6-0f63-4651-8837-e18acb43bb94",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/07b5a9d6-0f63-4651-8837-e18acb43bb94.png"
+        },
+        "role": "start_image"
+      }
+    ],
+    "mode": "pro",
+    "multi_prompt": [],
+    "multi_shot_mode": "custom",
+    "multi_shots": false,
+    "prompt": "A single real-time documentary take photographed by a fixed overhead camera in the reference wash bay. Preserve the graphite sedan, precisely the tile grid, light reflections, original wide composition, the two individual workers, proportions and uniforms. Keep the camera fixed. Everyday, economical movements with different timing for each worker. Boots grip the tile, hands maintain their grip, and bodies cast contact shadows. At the left front fender the operator braces for the recoil with one foot forward and elbows soft. He draws a narrow fan of clear water across a band of suds on the hood. The exposed wet paint follows the nozzle path with a short lag, foam runs off the panel rather than vanishing. Keep the hose attached and slightly slack. Across the bay his colleague glances down at approaching runoff and moves one boot clear. The two motions begin at different times. Preserve the source anatomy, accessories, and panel lines throughout.",
+    "reference_elements": [],
+    "sound": "off",
+    "width": 1920
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_114139_417ce1d6-05e9-430f-8128-81cbf4ac74ca.mp4",
+  "status": "completed",
+  "thumbnail_url": "https://cdn.higgsfield.ai/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_114139_417ce1d6-05e9-430f-8128-81cbf4ac74ca_thumbnail.webp"
+}

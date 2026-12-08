@@ -1,0 +1,257 @@
+ОБНОВЛЕНИЕ КОМПЛЕКТА — 5 НОЯБРЯ 2026 ГОДА
+Актуальное полное задание для Codex находится в CODEX-HERO-TASK.md. Этот файл сохраняет художественную концепцию, сценарий и английские промпты. Маршрут генерации обновлён на уже подключённый Higgsfield; старое задание на внедрение готовых роликов заменено новым полным циклом.
+
+ПЕРВЫЙ ЭКРАН САЙТА АВТОМОЙКИ
+Концепция, опорные кадры, промпты для изображений и видео, задание для Codex
+Дата подготовки: 4 ноября 2026 года
+
+1. ЧТО ПРЕДЛАГАЕТСЯ СДЕЛАТЬ
+
+Фотореалистичная сцена автомойки с неподвижной камерой строго сверху. Справа автомобиль заканчивает заезд в бокс, сотрудники наносят пену, смывают ее, сушат автомобиль и выполняют финишный уход. Слева с первого отображения страницы доступны заголовок, предложение и кнопка записи. После одного прохода ролик останавливается на красивом чистом автомобиле.
+
+Для изображения выбран графитовый спортивный седан, темный фактурный пол, два сотрудника в графитовой форме и небольшой акцент цвета шампанского. Это предложение для концепта. Название, город, фирменные цвета, цены, состав услуг и реальные особенности бизнеса пока не предоставлены. Надпись «АВТОМОЙКА» в макете является обозначением ниши, а не придуманным названием клиента. Люди, автомобиль и помещение на изображениях сгенерированы; это не фотографии конкретной автомойки.
+
+Полировка предусмотрена исходной демонстрационной идеей пользователя. Перед публикацией реального сайта подтвердить наличие этой услуги у клиента. Для обычной мойки заменить соответствующий эпизод финишной протиркой. Если показываются разные услуги центра, их названия должны давать понять, что полировка не обещается в составе любой мойки. Сценарий представляет монтажную демонстрацию процесса, а не полный технологический регламент.
+
+В архиве находятся исходные PNG, статичный макет hero и этот текст. Готового видео и опубликованного сайта в архиве нет. Промпты описывают желаемый результат; видеогенератор может потребовать несколько вариантов и локальных исправлений.
+
+2. СОДЕРЖИМОЕ АРХИВА
+
+START-HERE.txt — короткая инструкция запуска.
+CODEX-HERO-TASK.md — актуальное полное задание на Higgsfield, монтаж и реализацию.
+keyframes/00-master.png — эталон геометрии, света, автомобиля и сотрудников.
+keyframes/01-entry.png — машина частично въехала в кадр.
+keyframes/02-parked.png — машина остановилась, до мойки.
+keyframes/03-foam.png — нанесение пены.
+keyframes/04-rinse.png — смывание пены.
+keyframes/05-drying.png — сушка микрофиброй.
+keyframes/06-polish.png — работа по сухому окрашенному капоту.
+keyframes/07-finish.png — чистая машина без сотрудников в кадре.
+concept/hero-desktop.png — статичная демонстрация интерфейса поверх сцены.
+carwash-hero-production-kit.txt — сценарий, промпты и задание на внедрение.
+
+PNG являются исходными материалами для генерации видео и дизайна. Размер оригиналов около 1672 на 941 пиксель; у кадра сушки ширина отличается на один пиксель. Перед работой с видео привести используемые кадры к одному холсту и соотношению сторон в видеоредакторе, например 1920 на 1080 или 1280 на 720, сохраняя геометрию и композицию. Это не исходники 4K. Перед публикацией на сайте экспортировать медиа в подходящие размеры и форматы. Текст из картинки с макетом не переносить в видеоролик: в интерфейсе он должен быть отдельной HTML-версткой.
+
+3. КОМПОЗИЦИЯ ПЕРВОГО ЭКРАНА
+
+На десктопе левым 40–45% ширины отводятся заголовок и действия, правым 55–60% — сцена. Видеофон и затемнение под текстом образуют одно пространство. Машина ориентирована носом вверх, длинная ось вертикальна. Во время процедур она стоит в одной точке. Направление съемки, форма кузова, зеркала, крыша, швы плитки, линии бокса и сливы сохраняются.
+
+Черновой текст:
+Заголовок: Чистота, которую видно.
+Описание: Мойка и уход за Вашим автомобилем.
+Основное действие: Записаться на мойку.
+Вторичное действие: Услуги и цены.
+
+При адаптации к клиенту добавить подтвержденный город или район в надзаголовок и реальный адрес рядом с удобным действием построения маршрута. Цену, время работы и преимущества публиковать после получения точных данных. Не добавлять выдуманные рейтинги, количество клиентов и гарантии.
+
+Визуальный язык: угольный фон, теплый белый текст, немного шампанского в кнопке, крупный современный гротеск. Пена и работа людей создают динамику. Дополнительные вспышки, дым, летящие частицы и объемные декоративные приборы не нужны для этой истории.
+
+На мобильном экране сначала располагаются заголовок и запись, затем сцена. Для выбранного широкого исходника можно подготовить отдельный вертикальный кроп правой части, если в нем полностью помещаются люди и кузов. Кроп нужно проверить по всем стадиям, а не по одному финальному изображению. Если места не хватает, создать отдельную мобильную композицию. По умолчанию допустим сильный статичный кадр с кнопкой «Смотреть процесс».
+
+4. СЦЕНАРИЙ МОНТАЖА НА 16 СЕКУНД
+
+0,0–1,4 с. Заезд. На первом кадре видно большую часть машины. Автомобиль проходит короткий участок прямо и плавно останавливается. Сотрудники находятся по сторонам вне траектории.
+
+1,4–4,2 с. Пена. После монтажного перехода сотрудник с левой стороны наносит пену. На темном кузове хорошо виден светлый рисунок пены. Второй сотрудник находится с противоположной стороны.
+
+4,2–7,0 с. Смывание. После перехода струя воды освобождает поверхность от оставшейся пены. На кузове видны вода и отражения. Геометрия машины и кадра сохраняется.
+
+7,0–9,6 с. Сушка. Мастера работают мягкой микрофиброй. Вода и пена больше не распыляются. Это отдельный фрагмент между мойкой и работой по сухой поверхности.
+
+9,6–12,8 с. Полировка или финишная протирка. Для центра с полировкой один мастер выполняет несколько спокойных проходов машинкой по сухому окрашенному капоту. Для обычной автомойки показать финальную протирку. Смена инвентаря происходит между монтажными фрагментами.
+
+12,8–16,0 с. Результат. Чистый автомобиль остается главным объектом. Возможны естественный выход сотрудников за край кадра или аккуратная склейка на спокойный финальный план. Часть этого интервала можно выполнить удержанием статичного финального кадра, дополнительная генерация для этого не обязательна.
+
+Это рекомендуемые интервалы финального монтажа. Исходные клипы можно генерировать по 4–6 секунд и выбирать наиболее удачные части. Не следует ускорять людей до неестественных движений только ради попадания в тайминг. При необходимости изменить монтаж на 14–18 секунд, сохранив спокойное действие и короткий заезд.
+
+5. КАК СОБРАТЬ ВИДЕО
+
+Актуальный маршрут: подготовленные изображения → подключённый Higgsfield через Codex → отдельные короткие клипы → монтаж → оптимизированное видео → работающая демонстрационная страница.
+
+Следуй CODEX-HERO-TASK.md: проверь фактически доступные модели и входные параметры, подготовь интерфейс и конкретную оценку расходов. Если лимит ещё не согласован, получи одно согласование бюджета перед платным запуском. После согласования выполни весь цикл до проверки страницы.
+
+Роли изображений и монтажный план находятся в разделе 6 актуального задания. Для заезда можно использовать 01-entry.png и 02-parked.png как начальный и конечный кадры. Для отдельных процедур используй соответствующее изображение как опорный старт и английский промпт из раздела 9 этого справочного файла. Все восемь изображений не следует передавать произвольным массивом в один запрос. Конечный кадр из другой процедуры не должен заставлять инструмент превращаться в другой предмет.
+
+Финал допускает удержание 07-finish.png без отдельной генерации. До завершения генерации интерфейс можно проверить на постерах, но статичный макет не является готовым видеороликом.
+
+6. ПРОМПТ ДЛЯ НОВОГО ЭТАЛОННОГО ИЗОБРАЖЕНИЯ
+
+В архиве эталон уже есть. Этот промпт нужен для создания другой версии сцены. После выбора нового эталона все остальные кадры следует сделать заново от него, сохраняя его как изображение-референс.
+
+[MASTER IMAGE PROMPT]
+Create a photorealistic overhead automotive advertising photograph for a car-wash website hero. Landscape 16:9. A rigid ceiling-mounted camera points straight down at 90 degrees, with no horizon, no isometric angle and no camera tilt. One elegant unbranded graphite metallic sports sedan is parked in the right half of a real professional wash bay, its nose pointing toward the top edge and its long axis vertical. Show the whole vehicle with clear margins. Preserve believable production-car proportions, exactly two mirrors, a long painted hood, slim headlights and a dark panoramic glass roof.
+
+The environment is a charcoal textured tile floor, two narrow drainage channels and restrained worn brass bay markings. The left 46 percent of the frame is calm nearly black empty floor reserved for future website copy. Keep people, tools, foam and bright reflections in the right half. Leave visual breathing room for a navigation bar at the top.
+
+Exactly two adult workers of natural scale wear charcoal utility uniforms and black shoes. Worker A has short dark hair and stands by the left front fender holding a folded gray microfiber towel. Worker B wears a dark gray cap and stands by the right rear door holding another gray towel. They look down at the car. Their bodies are correctly foreshortened from directly overhead; their feet rest on the floor and their hands are anatomically natural.
+
+The car is clean and dry with controlled softbox reflections and realistic metallic paint and glass. Soft overhead white lighting with a subtle warm edge accent. Tactile believable materials, understated luxury, photographic realism. No text, interface, logos, watermark, extra people, extra vehicles, smoke, neon, floating objects or video-game rendering.
+[/MASTER IMAGE PROMPT]
+
+7. ОБЩИЙ БЛОК ДЛЯ РЕДАКТИРОВАНИЯ ОПОРНЫХ КАДРОВ
+
+Для каждого следующего изображения загрузить 00-master.png как редактируемый исходник. Вставить общий блок ниже и затем описание нужного состояния. Для изменения только степени пены или воды внутри одной операции лучше использовать исходник именно этой операции. Независимая генерация сцен только по тексту хуже подходит для задачи сохранения автомобиля и помещения.
+
+[CONTINUITY BLOCK]
+Edit the supplied MASTER photograph into one matching photorealistic keyframe of the same car-wash commercial. Preserve the exact camera position, strict 90-degree overhead perspective, canvas aspect ratio and crop, floor tile seams, both drainage channels, brass bay markings and lighting direction. Preserve the same graphite sedan model, body shape, panoramic roof, mirror geometry, apparent scale and paint color. Except for the entry frame, keep the car in exactly the same parked position and orientation.
+
+Preserve the identity, clothing and realistic scale of the same two adult workers: A has short dark hair at the car's left, B wears a dark gray cap at the car's right. Keep the left 46 percent as empty quiet dark floor. Change only the action and surface state specified below. Natural overhead anatomy and credible contact between hands, tools and car. No text, logos, UI, watermark, new vehicles, extra people, extra limbs, smoke, neon, sparks or artificial particles.
+[/CONTINUITY BLOCK]
+
+8. ПРОМПТЫ ДЛЯ СОСТОЯНИЙ ИЗОБРАЖЕНИЯ
+
+Кадр 01 Заезд
+[IMAGE 01]
+Shift only the entire car straight downward by about 20 percent of canvas height along its unchanged vertical axis. Keep its nose pointing upward and its apparent size identical. About 75–80 percent of the car is already visible; its rear extends beyond the bottom edge. Show a restrained road film on painted panels, without thick mud or damage. The same two workers stand still safely at the left and right edges of the bay, away from the approaching car's path, hands relaxed. Remove towels, tools and hoses from the entry path. Keep every floor and drainage landmark aligned with the master. No motion blur or turning.
+[/IMAGE 01]
+
+Кадр 02 Машина остановилась
+[IMAGE 02]
+The car is fully parked at the exact master position. Show a subtle layer of gray road dust and a few faint dirty water marks on the painted hood and rear panel. Keep its paint color, glass and all geometry unchanged. The same two workers stand by the upper-left and lower-right sides outside the car's path, relaxed empty hands, waiting to begin. No towels, hoses, spray or active tools. This is the end frame of a short straight arrival shot.
+[/IMAGE 02]
+
+Кадр 03 Пена
+[IMAGE 03]
+Worker A by the left front fender holds a realistic foam lance with both hands. Its black hose is visibly connected and trails naturally along the floor. A modest controlled fan of white foam leaves the nozzle and contacts the hood. Dense natural white foam covers part of the hood and roof, with some graphite paint and black glass still visible. Foam follows body contours. Worker B in the gray cap stays by the right rear side, holding a wash mitt low at his side, safely away from the spray. Add a thin wet sheen and modest suds runoff inside the bay. No polishing machine, dry towel in the spray hands, huge fountain or steam cloud.
+[/IMAGE 03]
+
+Кадр 04 Смывание
+[IMAGE 04]
+Worker A by the left front side holds a pressure-washer lance with both hands. A physically credible thin fan of clear water leaves the nozzle and contacts the hood. Most foam has been rinsed away. Show clean wet graphite paint, small water beads, coherent reflections and natural runnels. Keep a modest remaining band of foam on the hood and rear quarter. Water and suds run onto the bay floor toward the drains. Worker B remains safely on the right, outside the stream. No polisher, giant spray fog or magical disappearance of foam.
+[/IMAGE 04]
+
+Кадр 05 Сушка
+[IMAGE 05]
+Worker A at the left front fender leans slightly and presses a large soft light gray microfiber drying towel with both hands flat onto the painted hood. Worker B in the gray cap gently wipes the painted rear corner with a second smaller microfiber towel. The cloths visibly touch the car and both workers stand on the floor. The car is clean and nearly dry, with a few remaining water beads along glass edges and the rear panel. Keep restrained wet patches on the floor. No foam, pressure gun, water jet, polisher or cords. Preserve the car and every fixed background landmark.
+[/IMAGE 05]
+
+Кадр 06 Полировка
+[IMAGE 06]
+The car is completely clean and dry. Worker A at the left front fender leans naturally over the painted hood, operating one realistic compact dual-action car polisher with both hands. Its one round foam pad lies flat against painted metal forward of the windshield, never on glass. The tool body is above the pad; a black cord trails away onto the floor. Worker B in the gray cap performs a gentle final wipe at the right rear quarter with a small gray microfiber towel. Keep restrained crisp paint reflections. No water spray, foam, sparks, magical glow or body deformation.
+[/IMAGE 06]
+
+Кадр 07 Чистый финал
+[IMAGE 07]
+Remove both workers and all loose tools or towels, naturally reconstructing the unchanged floor beneath them. Keep the car at exactly the same parked coordinates, size and orientation. The same graphite sedan is completely clean and dry with restrained crisp overhead light reflections. Preserve the panoramic roof, mirrors, hood and all floor landmarks. Only faint drying traces remain near drains. No people, hands, foam, spray, glow or new objects. A calm photographic final beauty frame.
+[/IMAGE 07]
+
+9. ПРОМПТЫ ДЛЯ ВИДЕО
+
+Использовать вместе с указанным изображением. В интерфейсе отдельно задать ориентацию, длительность и стартовый кадр; текст промпта не заменяет эти настройки. Для пробных клипов использовать длительность и режим, фактически доступные в подключённом Higgsfield. Сначала проверить схему выбранной модели.
+
+Общие пожелания движения уже включены в каждый промпт. Они являются пожеланиями, а не технической фиксацией камеры. Итог нужно проверять.
+
+V01 Заезд
+Вход: 01-entry.png. Конец при поддержке режима: 02-parked.png.
+[VIDEO 01]
+Locked ceiling-mounted camera looking straight down. The same car already partly visible at the bottom moves a short distance straight forward along its vertical axis, then gently comes to a complete stop at the supplied final parked position. The two workers stand still safely outside its path. Realistic slow vehicle motion and stable car proportions. The camera height, angle, framing, floor geometry and lighting remain unchanged throughout. The vehicle becomes fully stationary at the end of this continuous shot.
+[/VIDEO 01]
+
+V02 Нанесение пены
+Вход: 03-foam.png. Один вид процедуры в одном клипе.
+[VIDEO 02]
+Locked overhead camera looking straight down. The car remains completely parked. The worker on the left slowly sweeps the foam lance across the painted hood in one controlled pass. A modest fan of foam comes from the nozzle and settles naturally onto the car, gradually covering the remaining exposed area. The connected hose follows the worker's small movement along the floor. The worker on the right stays safely in place. Natural human motion, stable lighting, realistic liquid behavior and one continuous shot. Vehicle shape and background landmarks remain consistent.
+[/VIDEO 02]
+
+V03 Смывание пены
+Вход: 04-rinse.png.
+[VIDEO 03]
+Locked overhead camera looking straight down. The parked car remains motionless. The worker on the left makes a slow controlled pass with the pressure-washer lance. A narrow fan of clear water contacts the hood and progressively rinses away the remaining foam in its path, revealing wet graphite paint. Water beads and suds run naturally off the body toward the floor drains. The worker on the right remains away from the spray. Real-time human movement, stable car geometry, fixed lighting and a continuous shot.
+[/VIDEO 03]
+
+V04 Сушка
+Вход: 05-drying.png.
+[VIDEO 04]
+Locked ceiling-mounted overhead camera. The car remains parked and unchanged. The worker at the left front fender gently draws the microfiber drying towel across a short section of the painted hood with both hands. The worker at the right rear quarter makes one small careful wiping pass. Their feet stay on the floor and the cloths stay in contact with the car. The last small water beads disappear only along the wiped areas. Calm realistic human movement, stable framing and lighting, continuous shot.
+[/VIDEO 04]
+
+V05 Полировка
+Вход: 06-polish.png. Для демонстрации исходной идеи; перед публикацией реального сайта подтвердить наличие услуги.
+[VIDEO 05]
+Locked overhead camera looking straight down. The same clean dry car remains stationary. The worker at the left front fender operates the dual-action polisher with both hands, making a small slow overlapping pass across the painted hood. The round pad remains flat against painted metal, with subtle realistic vibration. The power cord follows naturally on the floor. The worker at the right rear quarter makes one gentle microfiber finishing pass. Calm controlled movement, stable body geometry and consistent reflections throughout the continuous shot.
+[/VIDEO 05]
+
+Альтернатива V05 для обычной автомойки
+Вход: 05-drying.png.
+[VIDEO 05 ALTERNATIVE]
+Locked overhead camera. The same dry clean car stays parked. The two workers perform small careful finishing wipes on the painted hood and rear quarter with soft microfiber towels. Each cloth stays in natural contact with the paint. Movements are slow and precise, then both workers lift their towels and relax their arms. Stable lighting and vehicle geometry, calm photographic realism, continuous shot.
+[/VIDEO 05 ALTERNATIVE]
+
+V06 Спокойный финал
+Вход: 07-finish.png. Дополнительная генерация необязательна: можно просто удержать финальный кадр на монтаже.
+[VIDEO 06]
+A locked straight-down overhead beauty shot of the same clean dry graphite car in the same bay. The car, camera and environment remain completely still. Preserve stable realistic paint and glass reflections, fixed lighting, exact body geometry and floor landmarks. A calm photographic final hold.
+[/VIDEO 06]
+
+Дополнительный промпт выхода сотрудников при необходимости
+Понадобится старт с сотрудниками у краев, опущенные инструменты; конец — 07-finish.png.
+[VIDEO EXIT]
+Locked overhead camera. The clean parked car remains still. Both workers lower their towels and calmly walk outward toward the nearest side edges of the wash bay, leaving the frame naturally. Their steps and body proportions remain realistic. The car and all floor landmarks stay fixed. The shot ends on the supplied clean-car frame with an empty bay around the vehicle.
+[/VIDEO EXIT]
+
+10. КАКИЕ ОШИБКИ ИСПРАВЛЯТЬ ПЕРЕД МОНТАЖОМ
+
+1. Камера наклонилась, приблизилась, повернулась или начала плавать.
+2. Кузов, окна, зеркала или фары изменили форму, у машины появились новые детали.
+3. Сдвинулись плитка, слив или линии разметки при неподвижной камере.
+4. Работники стали больше машины, поменяли форму, получили лишние руки или неестественные ноги.
+5. Инструмент не касается рук или автомобиля; шланг не соединен с пистолетом.
+6. Струя воды появилась отдельно от насадки или прошла сквозь кузов.
+7. Пена стала дымом, исчезла со всей машины сразу или движется независимо от поверхности.
+8. Микрофибра проходит сквозь капот либо полировальный круг касается стекла вместо окрашенного металла.
+9. Во время полировки автомобиль остается покрытым пеной или активной струей воды.
+10. На склейках появляются двойные люди, прыгающая машина или меняется свет.
+11. Яркий блик, пена или сотрудник перекрыли область заголовка и записи.
+12. На мобильном кропе потерялись руки, инструменты, часть кузова или второй сотрудник.
+
+При изменении машины возвращаться к эталону, а не накапливать случайные изменения от клипа к клипу. Если конкретное действие не удается, сократить его до одного понятного движения и сделать чистый монтажный переход. Хороший короткий фрагмент лучше длинного с явными артефактами.
+
+11. ЗАДАНИЕ ДЛЯ CODEX
+
+Полное актуальное задание находится в CODEX-HERO-TASK.md.
+Оно включает генерацию через уже подключённый Higgsfield, подготовку кадров и промптов, смету, создание и проверку клипов, монтаж, реализацию hero, адаптацию для телефона и проверку реального воспроизведения.
+
+Короткая команда для запуска приведена в START-HERE.txt. Передай Codex папку проекта и весь комплект; готовые ролики заранее не требуются.
+
+12. ЧТО НУЖНО ОТ КЛИЕНТА ДЛЯ ФИНАЛЬНОЙ АДАПТАЦИИ
+
+Название и логотип; город, адрес и часы работы; фактические услуги, особенно наличие полировки; актуальные цены и что в них входит; способ записи; фотографии бокса и формы мастеров, если нужен узнаваемый реальный интерьер. Для демонстрации идеи эти данные не требуются, но они определяют финальные тексты и визуальное соответствие бизнесу.
+
+Если нужны именно реальные сотрудники и помещение, используйте съемку с безопасно закрепленной профессиональной камерой сверху, неизменным светом и одним автомобилем. Снимите операции отдельными фрагментами и соберите ту же монтажную структуру. Это альтернативный способ получения исходного видео; интерфейс сайта остается тем же.
+
+Креативную часть можно выделить в предложении отдельной работой: разработка сценария, создание визуальных материалов, анимация, монтаж, адаптация под десктоп и мобильные устройства. Число итераций и состав услуг согласовать в реальном объеме проекта. Стоимость и сроки здесь не рассчитаны.
+
+13. ИСТОЧНИКИ ПО ВОЗМОЖНОСТЯМ ИНСТРУМЕНТОВ И ВЕБ-ПОВЕДЕНИЮ
+
+Ниже источники первоначального исследования. Актуальные источники по выбранному маршруту Higgsfield приведены в CODEX-HERO-TASK.md.
+
+Проверено 4 ноября 2026 года. Технические возможности сервисов могут изменяться. Художественная концепция, длительность монтажа и бюджеты размера файлов являются рекомендациями для этого проекта.
+
+Google Flow — создание видео и режим начального и конечного кадров:
+https://support.google.com/flow/answer/16353334?hl=en
+
+Google Flow — таблица моделей и поддерживаемых возможностей:
+https://support.google.com/flow/answer/16352836?hl=en
+
+Runway — Creating with Gen-4.5:
+https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5
+
+Runway — Image to Video Prompting Guide:
+https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide
+
+MDN — Autoplay guide for media and Web Audio APIs:
+https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay
+
+MDN — prefers-reduced-motion:
+https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion
+
+MDN — Intersection Observer API:
+https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API
+
+MDN — Page Visibility API:
+https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API
+
+W3C — Understanding WCAG 2.2 Success Criterion 2.2.2 Pause Stop Hide:
+https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide
+
+КОНЕЦ ДОКУМЕНТА

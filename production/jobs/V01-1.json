@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-11-05T08:48:14.512989Z",
+  "display_name": "Kling v3.0",
+  "id": "f8f98fcc-2acd-4106-b93b-8d914bc7d121",
+  "job_type": "kling3_0",
+  "min_result_url": null,
+  "params": {
+    "aspect_ratio": "16:9",
+    "cfg_scale": 0.5,
+    "duration": 4,
+    "enhance_prompt": false,
+    "height": 720,
+    "kling_element_ids": [],
+    "kling_elements": [],
+    "medias": [
+      {
+        "data": {
+          "id": "bf1073ca-1308-422a-ad96-d6a77a6325e3",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/bf1073ca-1308-422a-ad96-d6a77a6325e3.png"
+        },
+        "role": "start_image"
+      },
+      {
+        "data": {
+          "id": "c08353af-5b2a-47f9-b211-04b2a774ede3",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/c08353af-5b2a-47f9-b211-04b2a774ede3.png"
+        },
+        "role": "end_image"
+      }
+    ],
+    "mode": "std",
+    "multi_prompt": [],
+    "multi_shot_mode": "custom",
+    "multi_shots": false,
+    "prompt": "Locked ceiling-mounted camera looking straight down. The same car already partly visible at the bottom moves a short distance straight forward along its vertical axis, then gently comes to a complete stop at the supplied final parked position. The two workers stand still safely outside its path. Realistic slow vehicle motion and stable car proportions. The camera height, angle, framing, floor geometry and lighting remain unchanged throughout. The vehicle becomes fully stationary at the end of this continuous shot. No camera drift, zoom, edits, graphics or lettering. Maintain the supplied framing.",
+    "reference_elements": [],
+    "sound": "off",
+    "width": 1280
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_084814_f8f98fcc-2acd-4106-b93b-8d914bc7d121.mp4",
+  "status": "completed",
+  "thumbnail_url": "https://cdn.higgsfield.ai/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_084814_f8f98fcc-2acd-4106-b93b-8d914bc7d121_thumbnail.webp"
+}

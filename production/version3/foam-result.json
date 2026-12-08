@@ -1,0 +1,39 @@
+[
+  {
+    "created_at": "2026-11-05T10:14:13.140051Z",
+    "display_name": "Kling v3.0",
+    "id": "ab64d59c-a7f8-47d1-9e99-7c25237d7a32",
+    "job_type": "kling3_0",
+    "min_result_url": null,
+    "params": {
+      "aspect_ratio": "16:9",
+      "cfg_scale": 0.5,
+      "duration": 4,
+      "enhance_prompt": false,
+      "height": 720,
+      "kling_element_ids": [],
+      "kling_elements": [],
+      "medias": [
+        {
+          "data": {
+            "id": "293addba-5b08-430f-9f86-aef6e578296f",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/293addba-5b08-430f-9f86-aef6e578296f.png"
+          },
+          "role": "start_image"
+        }
+      ],
+      "mode": "std",
+      "multi_prompt": [],
+      "multi_shot_mode": "custom",
+      "multi_shots": false,
+      "prompt": "Four seconds of documentary footage at normal speed, one fixed overhead take matching the reference. Exactly two detailers, same work clothes and positions, same parked graphite sedan, floor and light. Keep the original wide composition and empty left side. Start in mid-action. At the left front fender the worker plants his lead foot, shifts his weight and turns his torso to carry a two-handed foam lance in one measured sweep across the hood, his gaze following the fan. The flexible hose trails the movement with slight slack. Across the car the second worker independently glances at the foam coverage, takes a short heel-to-toe step toward the front along his own side, then settles his weight onto that foot. Both actions should read within the first three seconds. Feet stay in contact with the wet tiles, grips are stable, the spray originates at the nozzle and foam builds where it lands. No synchronized gestures, exaggerated acting, skating, jump cuts or camera movement.",
+      "reference_elements": [],
+      "sound": "off",
+      "width": 1280
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_101413_ab64d59c-a7f8-47d1-9e99-7c25237d7a32.mp4",
+    "status": "completed",
+    "thumbnail_url": "https://cdn.higgsfield.ai/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_101413_ab64d59c-a7f8-47d1-9e99-7c25237d7a32_thumbnail.webp"
+  }
+]

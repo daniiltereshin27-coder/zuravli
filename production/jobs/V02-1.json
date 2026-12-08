@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-11-05T08:45:29.34136Z",
+  "display_name": "Kling v3.0",
+  "id": "12fb60fd-b862-40ce-9ce4-6119c0c57e75",
+  "job_type": "kling3_0",
+  "min_result_url": null,
+  "params": {
+    "aspect_ratio": "16:9",
+    "cfg_scale": 0.5,
+    "duration": 4,
+    "enhance_prompt": false,
+    "height": 720,
+    "kling_element_ids": [],
+    "kling_elements": [],
+    "medias": [
+      {
+        "data": {
+          "id": "044bdb62-a5be-4c52-803c-55b5f5cd0aa7",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/044bdb62-a5be-4c52-803c-55b5f5cd0aa7.png"
+        },
+        "role": "start_image"
+      }
+    ],
+    "mode": "std",
+    "multi_prompt": [],
+    "multi_shot_mode": "custom",
+    "multi_shots": false,
+    "prompt": "Locked overhead camera looking straight down. The car remains completely parked. The worker on the left slowly sweeps the foam lance across the painted hood in one controlled pass. A modest fan of foam comes from the nozzle and settles naturally onto the car, gradually covering the remaining exposed area. The connected hose follows the worker's small movement along the floor. The worker on the right stays safely in place. Natural human motion, stable lighting, realistic liquid behavior and one continuous shot. Vehicle shape and background landmarks remain consistent. No camera drift, zoom, edits, graphics or lettering. Maintain the supplied framing.",
+    "reference_elements": [],
+    "sound": "off",
+    "width": 1280
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_084529_12fb60fd-b862-40ce-9ce4-6119c0c57e75.mp4",
+  "status": "completed",
+  "thumbnail_url": "https://cdn.higgsfield.ai/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_084529_12fb60fd-b862-40ce-9ce4-6119c0c57e75_thumbnail.webp"
+}

@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-11-05T09:03:06.933181Z",
+  "display_name": "Kling v3.0",
+  "id": "c46f0d2d-9e8f-40b0-a357-287946a487cf",
+  "job_type": "kling3_0",
+  "min_result_url": null,
+  "params": {
+    "aspect_ratio": "16:9",
+    "cfg_scale": 0.5,
+    "duration": 4,
+    "enhance_prompt": false,
+    "height": 720,
+    "kling_element_ids": [],
+    "kling_elements": [],
+    "medias": [
+      {
+        "data": {
+          "id": "cf3fe495-56c4-41a0-bb77-f280d4e121b3",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/cf3fe495-56c4-41a0-bb77-f280d4e121b3.png"
+        },
+        "role": "start_image"
+      },
+      {
+        "data": {
+          "id": "6a89f803-641e-4caf-a680-dd9a26e065d6",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/6a89f803-641e-4caf-a680-dd9a26e065d6.png"
+        },
+        "role": "end_image"
+      }
+    ],
+    "mode": "std",
+    "multi_prompt": [],
+    "multi_shot_mode": "custom",
+    "multi_shots": false,
+    "prompt": "One continuous photoreal overhead take. Camera bolted to ceiling, straight down. Stay in the same framing as both supplied boundary frames. Exactly the same graphite sedan, tile seams, drains, light and two workers. Show the change of tools through visible hand movements, carrying and setting down individual physical items. No cut, dissolve, teleportation, prop morph, duplicate person, camera motion, graphics or relighting. Finish precisely at the supplied end frame. Finish the polishing stroke. Lift the polisher and carry it with its cord away from the car. Right worker folds the cloth and steps away. Both workers visibly walk beyond the frame edges, each following the shortest safe path. Hold on the empty bay with the same parked car.",
+    "reference_elements": [],
+    "sound": "off",
+    "width": 1280
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_090306_c46f0d2d-9e8f-40b0-a357-287946a487cf.mp4",
+  "status": "completed",
+  "thumbnail_url": "https://cdn.higgsfield.ai/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_090306_c46f0d2d-9e8f-40b0-a357-287946a487cf_thumbnail.webp"
+}

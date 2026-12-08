@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-11-05T11:41:31.552639Z",
+  "display_name": "Kling v3.0",
+  "id": "7b8579fb-4c1f-487e-a5cb-2eaad2c5a1e2",
+  "job_type": "kling3_0",
+  "min_result_url": null,
+  "params": {
+    "aspect_ratio": "16:9",
+    "cfg_scale": 0.5,
+    "duration": 4,
+    "enhance_prompt": false,
+    "height": 1080,
+    "kling_element_ids": [],
+    "kling_elements": [],
+    "medias": [
+      {
+        "data": {
+          "id": "0e663d27-d200-4516-a4e9-15a7777b89a8",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/0e663d27-d200-4516-a4e9-15a7777b89a8.png"
+        },
+        "role": "start_image"
+      },
+      {
+        "data": {
+          "id": "405ca706-4905-442b-a0ea-a4e6ec58afe5",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/405ca706-4905-442b-a0ea-a4e6ec58afe5.png"
+        },
+        "role": "end_image"
+      }
+    ],
+    "mode": "pro",
+    "multi_prompt": [],
+    "multi_shot_mode": "custom",
+    "multi_shots": false,
+    "prompt": "A single real-time documentary take photographed by a fixed overhead camera in the reference wash bay. Preserve the graphite sedan, precisely the tile grid, light reflections, original wide composition, the two individual workers, proportions and uniforms. Keep the camera fixed. Everyday, economical movements with different timing for each worker. Boots grip the tile, hands maintain their grip, and bodies cast contact shadows. The car rolls straight into its exact final position in the end reference and gently brakes, with a subtle settle. The worker by the front left watches the clearance, turns his head to the driver and gives one small palm-down stopping gesture, then lowers his arm. Across the bay the other worker takes a short half-step away from the passing mirror, settling his weight on the outer foot. Both stay clear of the wheels. Hold the final stop. Preserve the source anatomy, accessories, and panel lines throughout.",
+    "reference_elements": [],
+    "sound": "off",
+    "width": 1920
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_114131_7b8579fb-4c1f-487e-a5cb-2eaad2c5a1e2.mp4",
+  "status": "completed",
+  "thumbnail_url": "https://cdn.higgsfield.ai/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_114131_7b8579fb-4c1f-487e-a5cb-2eaad2c5a1e2_thumbnail.webp"
+}

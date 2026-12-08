@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-11-05T08:48:39.087524Z",
+  "display_name": "Kling v3.0",
+  "id": "bb5e412c-bff8-4d76-8005-ddfa4cd780e7",
+  "job_type": "kling3_0",
+  "min_result_url": null,
+  "params": {
+    "aspect_ratio": "16:9",
+    "cfg_scale": 0.5,
+    "duration": 4,
+    "enhance_prompt": false,
+    "height": 720,
+    "kling_element_ids": [],
+    "kling_elements": [],
+    "medias": [
+      {
+        "data": {
+          "id": "788c3b0f-7b10-44a3-a7c9-d2ef2f9c2b25",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/788c3b0f-7b10-44a3-a7c9-d2ef2f9c2b25.png"
+        },
+        "role": "start_image"
+      }
+    ],
+    "mode": "std",
+    "multi_prompt": [],
+    "multi_shot_mode": "custom",
+    "multi_shots": false,
+    "prompt": "Locked overhead camera looking straight down. The same clean dry car remains stationary. The worker at the left front fender operates the dual-action polisher with both hands, making a small slow overlapping pass across the painted hood. The round pad remains flat against painted metal, with subtle realistic vibration. The power cord follows naturally on the floor. The worker at the right rear quarter makes one gentle microfiber finishing pass. Calm controlled movement, stable body geometry and consistent reflections throughout the continuous shot. No camera drift, zoom, edits, graphics or lettering. Maintain the supplied framing.",
+    "reference_elements": [],
+    "sound": "off",
+    "width": 1280
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_084839_bb5e412c-bff8-4d76-8005-ddfa4cd780e7.mp4",
+  "status": "completed",
+  "thumbnail_url": "https://cdn.higgsfield.ai/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_084839_bb5e412c-bff8-4d76-8005-ddfa4cd780e7_thumbnail.webp"
+}

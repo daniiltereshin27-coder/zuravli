@@ -1,0 +1,12 @@
+scene,attempt,job_id,model,mode,duration,sound,start_image,end_image,status,quoted_credits,charged_credits,accepted,local_file,submitted_at
+V02,1,12fb60fd-b862-40ce-9ce4-6119c0c57e75,kling3_0,std,4,off,03-foam.png,,completed,6,6,yes,production/clips/V02-1.mp4,2026-11-05T08:45:29.34136Z
+V01,1,f8f98fcc-2acd-4106-b93b-8d914bc7d121,kling3_0,std,4,off,01-entry.png,02-parked.png,completed,6,6,yes,production/clips/V01-1.mp4,2026-11-05T08:48:14.512989Z
+V03,1,8aab2bfb-16a1-4395-b6af-581e142669ab,kling3_0,std,4,off,04-rinse.png,,completed,6,6,yes,production/clips/V03-1.mp4,2026-11-05T08:48:22.741757Z
+V04,1,fad82d78-29c0-4cb7-8686-3bcc7a21be85,kling3_0,std,4,off,05-drying.png,,completed,6,6,yes,production/clips/V04-1.mp4,2026-11-05T08:48:32.009589Z
+V05,1,bb5e412c-bff8-4d76-8005-ddfa4cd780e7,kling3_0,std,4,off,06-polish.png,,completed,6,6,yes,production/clips/V05-1.mp4,2026-11-05T08:48:39.087524Z
+T03,1,d1a9b7e9-2dc8-41d1-b261-9bb95c14eb82,kling3_0,std,4,off,production/continuity/T03-start.png,production/continuity/T03-end.png,completed,6,6,no,production/clips/T03-1.mp4,2026-11-05T08:59:27.220218Z
+T03,2,b0dac632-9ded-4af6-92d4-c1badba0549a,kling3_0,std,4,off,production/continuity/T03-start.png,production/continuity/T03-end.png,completed,6,6,yes,production/clips/T03-2.mp4,2026-11-05T09:02:09.464874Z
+T01,1,3f99a2da-cef1-42ca-9473-3d34b9bd18ee,kling3_0,std,4,off,production/continuity/T01-start.png,production/continuity/T01-end.png,completed,6,6,yes,production/clips/T01-1.mp4,2026-11-05T09:02:32.475806Z
+T02,1,786c541e-5590-46cc-bbd0-1ce3a032e890,kling3_0,std,4,off,production/continuity/T02-start.png,production/continuity/T02-end.png,completed,6,6,yes,production/clips/T02-1.mp4,2026-11-05T09:02:45.286487Z
+T04,1,ca639143-0ad8-44f1-9c9d-195499f90b90,kling3_0,std,4,off,production/continuity/T04-start.png,production/continuity/T04-end.png,completed,6,6,yes,production/clips/T04-1.mp4,2026-11-05T09:02:55.863274Z
+T05,1,c46f0d2d-9e8f-40b0-a357-287946a487cf,kling3_0,std,4,off,production/continuity/T05-start.png,production/continuity/T05-end.png,completed,6,6,yes,production/clips/T05-1.mp4,2026-11-05T09:03:06.933181Z

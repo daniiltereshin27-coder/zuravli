@@ -1,0 +1,9 @@
+Desktop: autoplay, pause/resume, visibilitychange and IntersectionObserver preserve position.
+Changing reduced motion pauses playback; explicit resume succeeds.
+Plays through to the final frame once; resize/visibility do not restart; replay starts at zero.
+mobile: manual playback works; no MP4 requested before interaction.
+reduce: manual playback works; no MP4 requested before interaction.
+saveData: manual playback works; no MP4 requested before interaction.
+deny: manual playback works after autoplay rejection.
+404: poster and booking accessible.
+slow: poster and booking accessible.

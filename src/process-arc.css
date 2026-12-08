@@ -1,0 +1,68 @@
+.arc-page #root {
+  --dial-depth: 10vw;
+  --band-thickness: clamp(52px, 6vw, 100px);
+  background: #171614;
+}
+.arc-page main {
+  min-height: clamp(570px,75svh,870px);
+  padding-block: 30px calc(var(--dial-depth) + 32px);
+}
+.arc-page .transport { bottom: calc(var(--dial-depth) + 14px); }
+.process-showcase { position: relative; container-type: inline-size; }
+.process-dial { position: relative; height: calc(var(--dial-depth) + var(--band-thickness)); margin-top: calc(-1 * var(--dial-depth)); pointer-events: none; z-index: 1; }
+.dial-surface, .dial-labels { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dial-surface { overflow: visible; }
+.dial-labels { height: var(--dial-depth); display: block; margin: 0; padding: 0; list-style: none; }
+.dial-labels li {
+  position: absolute; white-space: nowrap;
+  display: grid; justify-items: center; gap: 1px; padding: 0; border: 0; line-height: 1.12;
+}
+.dial-number { color: #f4e8cf; font-size: clamp(18px,2.15vw,36px); font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: -.045em; }
+.dial-caption { font-size: clamp(10px,1vw,16px); color: #d0c9bc; }
+.dial-labels [aria-current] .dial-number { color: #edc778; }
+.detail-cards {
+  --photo-height: 31.4cqw;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1.4cqw;
+  width: 76.2%;
+  margin-inline: auto;
+  --overlap: var(--dial-depth);
+  margin-top: calc(-1 * var(--overlap) + 1.4cqw);
+  mask-image: radial-gradient(circle at 50% calc(var(--overlap) - var(--outer-radius)), transparent calc(var(--outer-radius) - .5px), black calc(var(--outer-radius) + .5px));
+  padding-bottom: 2.6cqw;
+}
+.detail-card { position:relative; min-width:0; display:grid; grid-template-columns:minmax(0,1fr); align-items:end; }
+.detail-photo, .detail-copy { grid-area:1/1; }
+.detail-photo {
+  position:relative;
+  height:var(--photo-height);
+  background:#24221e;
+}
+.detail-photo img { display:block; width:100%; height:100%; object-fit:cover; filter:saturate(.75); }
+.detail-photo::after { content:''; position:absolute; inset:0; background:linear-gradient(0deg,#0d0c0bf5, #100f0d85 38%,transparent 74%); }
+.detail-copy { position:relative; padding:clamp(16px,2vw,38px); }
+.detail-copy h2 { font-size:clamp(19px,2.15vw,38px); line-height:1.1; margin:0 0 .4em; }
+.detail-copy p { font-size:clamp(13px,1vw,16px); line-height:1.45; color:#e2ded6; margin:0; max-width:44ch; }
+@media(max-width:760px){
+  .arc-page #root { --dial-depth:clamp(62px,10vw,78px); }
+  .arc-page main { min-height:0; padding:0; }
+  .arc-page .transport { position:absolute; right:10px; bottom:calc(var(--dial-depth) + 5px); padding:0; min-height:0; }
+  .arc-page .scene { aspect-ratio:1; }
+
+}
+@media(max-width:540px){
+  .detail-cards { width:92%; gap:2cqw; --photo-height:38cqw; padding-bottom:24px; }
+  .detail-card { display:block; }
+  .detail-cards { --overlap: calc(var(--dial-depth) * .8); }
+  .detail-photo::after { background:linear-gradient(0deg,#17161455,transparent 45%); }
+  .detail-copy { padding:10px 2px 0; }
+  .detail-copy h2 { font-size:clamp(14px,4vw,19px); }
+  .detail-copy p { font-size:12px; }
+}
+@media(max-width:380px){
+  .arc-page header.working-header { padding-inline:6px; column-gap:2px; }
+}
+@media (max-width:760px) {
+  .scene[data-service="shinomontazh"] :is(img, video) { object-position:70% center; }
+}

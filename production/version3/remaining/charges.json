@@ -1,0 +1,32 @@
+[
+  {
+    "action": "spend",
+    "created_at": "2026-11-05T11:49:57.206303Z",
+    "credits": -7,
+    "display_name": "Kling v3.0"
+  },
+  {
+    "action": "spend",
+    "created_at": "2026-11-05T11:41:48.161164Z",
+    "credits": -7,
+    "display_name": "Kling v3.0"
+  },
+  {
+    "action": "spend",
+    "created_at": "2026-11-05T11:41:39.809969Z",
+    "credits": -7,
+    "display_name": "Kling v3.0"
+  },
+  {
+    "action": "spend",
+    "created_at": "2026-11-05T11:41:31.772179Z",
+    "credits": -7,
+    "display_name": "Kling v3.0"
+  },
+  {
+    "action": "spend",
+    "created_at": "2026-11-05T11:41:10.468228Z",
+    "credits": -7,
+    "display_name": "Kling v3.0"
+  }
+]

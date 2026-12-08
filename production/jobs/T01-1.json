@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-11-05T09:02:32.475806Z",
+  "display_name": "Kling v3.0",
+  "id": "3f99a2da-cef1-42ca-9473-3d34b9bd18ee",
+  "job_type": "kling3_0",
+  "min_result_url": null,
+  "params": {
+    "aspect_ratio": "16:9",
+    "cfg_scale": 0.5,
+    "duration": 4,
+    "enhance_prompt": false,
+    "height": 720,
+    "kling_element_ids": [],
+    "kling_elements": [],
+    "medias": [
+      {
+        "data": {
+          "id": "0be1829b-7261-4ff6-84e8-58a630f9e26f",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/0be1829b-7261-4ff6-84e8-58a630f9e26f.png"
+        },
+        "role": "start_image"
+      },
+      {
+        "data": {
+          "id": "614d4f55-f832-4462-8880-d37d06a9ccf5",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/614d4f55-f832-4462-8880-d37d06a9ccf5.png"
+        },
+        "role": "end_image"
+      }
+    ],
+    "mode": "std",
+    "multi_prompt": [],
+    "multi_shot_mode": "custom",
+    "multi_shots": false,
+    "prompt": "One continuous photoreal overhead take. Camera bolted to ceiling, straight down. Stay in the same framing as both supplied boundary frames. Exactly the same graphite sedan, tile seams, drains, light and two workers. Show the change of tools through visible hand movements, carrying and setting down individual physical items. No cut, dissolve, teleportation, prop morph, duplicate person, camera motion, graphics or relighting. Finish precisely at the supplied end frame. The sedan has already stopped. The left worker reaches down beside the left drain, lifts the foam lance with its bottle and hose, aims it at the hood and starts spraying. Only the moving stream deposits fresh foam. Right worker remains clear.",
+    "reference_elements": [],
+    "sound": "off",
+    "width": 1280
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_090232_3f99a2da-cef1-42ca-9473-3d34b9bd18ee.mp4",
+  "status": "completed",
+  "thumbnail_url": "https://cdn.higgsfield.ai/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_090232_3f99a2da-cef1-42ca-9473-3d34b9bd18ee_thumbnail.webp"
+}

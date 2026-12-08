@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-11-05T08:59:27.220218Z",
+  "display_name": "Kling v3.0",
+  "id": "d1a9b7e9-2dc8-41d1-b261-9bb95c14eb82",
+  "job_type": "kling3_0",
+  "min_result_url": null,
+  "params": {
+    "aspect_ratio": "16:9",
+    "cfg_scale": 0.5,
+    "duration": 4,
+    "enhance_prompt": false,
+    "height": 720,
+    "kling_element_ids": [],
+    "kling_elements": [],
+    "medias": [
+      {
+        "data": {
+          "id": "472b5d7a-5c7f-4f80-a5ff-0eb6d09d20a2",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/472b5d7a-5c7f-4f80-a5ff-0eb6d09d20a2.png"
+        },
+        "role": "start_image"
+      },
+      {
+        "data": {
+          "id": "7dc2d2ae-57e2-4d5b-8bdc-740cdca7473e",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/7dc2d2ae-57e2-4d5b-8bdc-740cdca7473e.png"
+        },
+        "role": "end_image"
+      }
+    ],
+    "mode": "std",
+    "multi_prompt": [],
+    "multi_shot_mode": "custom",
+    "multi_shots": false,
+    "prompt": "One continuous photoreal overhead take. Camera bolted to ceiling, straight down. Stay in the same framing as both supplied boundary frames. Exactly the same graphite sedan, tile seams, drains, light and two workers. Show the change of tools through visible hand movements, carrying and setting down individual physical items. No cut, dissolve, teleportation, prop morph, duplicate person, camera motion, graphics or relighting. Finish precisely at the supplied end frame. The left worker releases the water trigger, lowers the lance and rests it on the floor away from the car, lets go, picks up an actual folded drying towel and lays it flat on the hood. The right worker takes a cloth and steps to the rear quarter. Water stays on the surfaces until wiped.",
+    "reference_elements": [],
+    "sound": "off",
+    "width": 1280
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_085927_d1a9b7e9-2dc8-41d1-b261-9bb95c14eb82.mp4",
+  "status": "completed",
+  "thumbnail_url": "https://cdn.higgsfield.ai/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_085927_d1a9b7e9-2dc8-41d1-b261-9bb95c14eb82_thumbnail.webp"
+}

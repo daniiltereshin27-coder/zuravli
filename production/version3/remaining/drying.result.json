@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-11-05T11:41:10.235403Z",
+  "display_name": "Kling v3.0",
+  "id": "b9648828-b2ad-41ab-be47-816fa4664770",
+  "job_type": "kling3_0",
+  "min_result_url": null,
+  "params": {
+    "aspect_ratio": "16:9",
+    "cfg_scale": 0.5,
+    "duration": 4,
+    "enhance_prompt": false,
+    "height": 1080,
+    "kling_element_ids": [],
+    "kling_elements": [],
+    "medias": [
+      {
+        "data": {
+          "id": "abc123d2-d411-44bd-8ff6-a1eb18c16265",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/abc123d2-d411-44bd-8ff6-a1eb18c16265.png"
+        },
+        "role": "start_image"
+      }
+    ],
+    "mode": "pro",
+    "multi_prompt": [],
+    "multi_shot_mode": "custom",
+    "multi_shots": false,
+    "prompt": "A single real-time documentary take photographed by a fixed overhead camera in the reference wash bay. Preserve the graphite sedan, precisely the tile grid, light reflections, original wide composition, the two individual workers, proportions and uniforms. Keep the camera fixed. Everyday, economical movements with different timing for each worker. Boots grip the tile, hands maintain their grip, and bodies cast contact shadows. Start with both palms resting on the large damp microfiber towel. The left worker shifts his hips back and pulls the cloth a forearm length toward the near edge of the hood. Its leading edge gathers into a soft crease under his fingers; it leaves a drying track. His far hand releases and catches the fold. At the right rear another worker makes one smaller wipe, pauses to inspect the paint at an angle and lowers his shoulders. Let each finish their own action without synchronized wiping. Preserve the source anatomy, accessories, and panel lines throughout.",
+    "reference_elements": [],
+    "sound": "off",
+    "width": 1920
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_114110_b9648828-b2ad-41ab-be47-816fa4664770.mp4",
+  "status": "completed",
+  "thumbnail_url": "https://cdn.higgsfield.ai/user_3FLb40hs4JJgr8V9kzjNn9CKp2L/hf_20261105_114110_b9648828-b2ad-41ab-be47-816fa4664770_thumbnail.webp"
+}
