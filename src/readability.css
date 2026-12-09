@@ -1,0 +1,86 @@
+/* Читаемость. Подключается последним и переопределяет мелкие и тонкие тексты.
+   Правила: основной текст не меньше 16px, подписи не меньше 14–15px, ничего тоньше 500,
+   приглушённый текст светлее (контраст не ниже ~8:1 на фоне #141312). */
+
+/* Manrope 400 на тёмном фоне слишком тонкий — базовая толщина 500. */
+html body { font-weight: 500; }
+html .wash-page { --muted: #d9d3c8; }
+
+/* Шапка */
+html nav button, html .page-link { font-size: 16px; font-weight: 550; }
+
+/* Первый экран */
+html .detailing-intro .location { color: #e6e1d8; }
+html .detailing-intro .description { font-weight: 500; }
+html .detailing-intro .actions button { font-size: clamp(16px, 1.32vw, 23px); font-weight: 600; }
+html .open-chip { font-size: max(15px, .72em); color: #f0ece4; }
+html .maps-stat { font-size: clamp(15px, 1.3vw, 21px); color: #e0dcd4; }
+html .map-address a { color: #f0ece6; }
+
+/* Дуга процесса и карточки под ней */
+html .dial-caption { font-size: clamp(13px, 1vw, 16px); font-weight: 600; color: #e6e0d4; }
+html .detail-copy p { font-size: clamp(15px, 1.05vw, 17px); line-height: 1.5; color: #ece8e0; }
+
+/* Главная: подписи и мелкие элементы */
+html .section-eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .14em; }
+html .wash-facts > * > span { font-size: clamp(15px, 1vw, 17px); }
+html .compare-points span { font-size: 18px; line-height: 1.45; }
+html .compare-points li > strong, html .compare-points li > span { grid-column: 2; }
+html .handover-steps p,
+html .care-copy p,
+html .detailing-text,
+html .rating-pill span:last-child { font-size: 17px; line-height: 1.5; }
+html .faq-answer p { font-size: 17px; }
+html .compare-label { top: clamp(14px, 1.6vw, 24px); padding: .55em 1.25em; font-size: clamp(15px, 1.15vw, 18px); font-weight: 700; letter-spacing: .14em; }
+html .compare-label.before { left: clamp(14px, 1.6vw, 24px); }
+html .compare-label.after { right: clamp(14px, 1.6vw, 24px); }
+html .class-tabs button { font-size: 16px; font-weight: 600; }
+html .price-time { font-size: 15px; font-weight: 600; }
+html .price-badge { font-size: 14px; font-weight: 700; }
+html .price-value small { font-size: max(15px, .42em); }
+html .demo-note { font-size: 15px; color: #bdb6a9; }
+html .care-number { font-size: 15px; }
+html .detailing-tag { font-size: 14px; font-weight: 600; color: #f0ece4; background: #0d0c0bb3; }
+html .detailing-more { font-size: 16px; font-weight: 650; }
+html .review-card small { font-size: 15px; }
+html .cta-contacts dt { font-size: 14px; font-weight: 700; }
+html .wash-footer { font-size: 15px; color: #bdb6a9; }
+
+@media (max-width: 760px) {
+  html .working-header .tire-service,
+  html .working-header nav button:not(.outlined),
+  html .page-link { font-size: 14px; font-weight: 600; }
+  html nav .outlined { font-size: 15px; font-weight: 600; }
+  html .working-header .crane-brand { font-size: 14px; }
+  html .detailing-intro .actions button { font-size: 15px; }
+  html .detail-copy p { font-size: 15px; }
+  html .detail-copy h2 { font-size: clamp(17px, 4.6vw, 20px); }
+  html .dial-caption { font-size: 11.5px; }
+  html .class-tabs button { font-size: 15px; }
+  html .compare-label { font-size: 14px; }
+  html .detailing-tag { font-size: 14px; }
+  html .detailing-more { font-size: 15px; }
+}
+@media (max-width: 540px) {
+  html .working-header .wordmark, html .working-header .crane-brand { font-size: 13px; }
+  /* Ссылки на услуги — одной строкой с горизонтальной прокруткой, чтобы не уменьшать шрифт. */
+  html .header-links { flex-wrap: nowrap; justify-content: flex-start; gap: 22px; overflow-x: auto; scrollbar-width: none; min-width: 0;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  html .header-links::-webkit-scrollbar { display: none; }
+  html .header-links > * { flex: none; white-space: nowrap; }
+  html .page-link { font-size: 15px; }
+}
+
+/* Шапка: все пункты меню белые, при наведении — золотые */
+html .working-header .page-link,
+html .working-header .header-links > button { color: #faf7f1; text-decoration: none; transition: color .2s; }
+html .working-header .page-link:is(:hover, :focus-visible),
+html .working-header .header-links > button:is(:hover, :focus-visible) { color: var(--gold); text-decoration: none; }
+html .working-header .page-link[aria-current="page"] { color: var(--gold); }
+
+/* Иконки связи: плавное увеличение при наведении. Растёт только одна иконка,
+   прирост (~2,6px на сторону при 29px) меньше зазора между иконками — не наезжают. */
+html .contact-icons > * { transition: transform .22s cubic-bezier(.2, .8, .2, 1); transform-origin: center; }
+@media (hover: hover) {
+  html .contact-icons > :hover { transform: scale(1.18); position: relative; z-index: 1; }
+}

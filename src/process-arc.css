@@ -66,3 +66,14 @@
 @media (max-width:760px) {
   .scene[data-service="shinomontazh"] :is(img, video) { object-position:70% center; }
 }
+
+/* Кнопки в карточках под дугой (главная) */
+.detail-cta { margin-top: clamp(14px, 1.4vw, 22px); min-height: 50px; padding: 0 24px; border-radius: 9px; font-size: 16px; font-weight: 600; }
+.detail-copy .outlined.detail-cta { border: 1px solid #d2b987; background: #0d0c0b99; backdrop-filter: blur(6px); }
+.detail-copy .outlined.detail-cta:hover { background: #ece3cd17; }
+@media (max-width: 540px) {
+  /* На телефоне карточки главной — по одной в ряд, чтобы текст и кнопка были крупными. */
+  .home-page .detail-cards { grid-template-columns: 1fr; gap: 26px; --photo-height: 62cqw; }
+  .home-page .detail-copy h2 { font-size: 21px; }
+  .home-page .detail-cta { width: 100%; }
+}

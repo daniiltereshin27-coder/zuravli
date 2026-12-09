@@ -11,12 +11,14 @@ type Props = {
 export function DetailingIntro({ onEstimate, onServices }: Props) {
   return (
     <div className="copy detailing-intro">
-      <p className="location">Красногорск · КП Никольский парк</p>
-      {service ? <h1><span className="service-title">{service.name}</span><br />{service.subject}</h1> : <h1><span className="service-title">Мойка и детейлинг</span><br />с вниманием к деталям</h1>}
-      <p className="description">{service?.description ?? 'Комплексная мойка, химчистка салона и полировка.'}</p>
+      <p className="location">Красногорск · КП Никольский парк{!service && <span className="open-chip"><i aria-hidden="true" />Работаем до 20:00</span>}</p>
+      {service
+        ? <h1><span className="service-title">{service.name}</span><br />{service.subject}</h1>
+        : <h1><span className="service-title">Мойка и детейлинг</span><br />рядом с домом</h1>}
+      <p className="description">{service?.description ?? <>Ручная мойка <strong className="hero-price">от 650 ₽</strong> за 30 минут. Химчистка, полировка и защита плёнкой в одном боксе.</>}</p>
       <div className="actions">
-        <button className="gold" onClick={onEstimate}>Уточнить стоимость и время</button>
-        <button className="outlined" onClick={onServices}>Услуги и цены</button>
+        <button className="gold" onClick={onEstimate}>{service ? 'Уточнить стоимость и время' : <>Записаться на мойку</>}</button>
+        <button className="outlined" onClick={onServices}>{service ? 'Услуги и цены' : 'Смотреть цены'}</button>
       </div>
       <a className="maps-card" href={organizationUrl + 'reviews/'} target="_blank" rel="noopener noreferrer"
          aria-label="Отзывы в Яндекс Картах. Рейтинг 5,0, 610 оценок">

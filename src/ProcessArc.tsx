@@ -10,16 +10,21 @@ const washStages = [
   { name: 'Полировка', start: 11.375 },
 ];
 
-const washCards = [
-  { photo: 'foam', title: 'Бесконтактная мойка', text: 'Пена обволакивает кузов, струя воды смывает дорожную пыль.' },
-  { photo: 'polish', title: 'Полировка кузова', text: 'Мастер проходит панель за панелью, проверяя блики на лаке.' },
+// Главная: две карточки закрывают главные возражения П1 «Сосед» и П5 «Практичный» —
+// «нет времени ждать» и «поцарапают лак». У каждой своя кнопка.
+type Card = { photo: string; title: string; text: string; src?: string; cta?: 'book' | 'prices' };
+const washCards: Card[] = [
+  { photo: 'keys', src: '/media/wash/card-keys.webp', title: 'Оставьте ключи и занимайтесь делами', text: 'Пока вы дома или по делам, машина в работе. Напишем в мессенджер, когда всё готово. До мойки пара минут пешком.', cta: 'book' },
+  { photo: 'mitt', src: '/media/wash/card-mitt.webp', title: 'Моем руками, без щёток', text: 'Пена, мягкая варежка и микрофибра. Подходит для чёрного лака, плёнки и керамики.', cta: 'prices' },
 ];
+const ctaLabel = { book: 'Записаться на время', prices: 'Смотреть цены' };
 
 // Both edges share a centre. A radial divider therefore has the same
 // length everywhere, including on narrow screens.
-export function ProcessArc({ time, started }: { time: number; started: boolean }) {
+export function ProcessArc({ time, started, onBook }: { time: number; started: boolean; onBook?: () => void }) {
   const stages = service?.timeline ?? washStages;
-  const cards = service?.cards ?? washCards;
+  const cards: Card[] = service?.cards ?? washCards;
+  const act = (cta: 'book' | 'prices') => cta === 'book' ? onBook?.() : document.getElementById('prices')?.scrollIntoView({behavior: 'smooth'});
   const dial = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 1000, depth: 100, thickness: 72 });
   useLayoutEffect(() => {
@@ -92,8 +97,10 @@ export function ProcessArc({ time, started }: { time: number; started: boolean }
     </div>
     <div className="detail-cards">
       {cards.map(card=><article className="detail-card" key={card.photo}>
-        <div className="detail-photo"><img src={'/media/details/'+card.photo+'.webp'} alt="" width="800" height="391" /></div>
-        <div className="detail-copy"><h2>{card.title}</h2><p>{card.text}</p></div>
+        <div className="detail-photo"><img src={card.src ?? '/media/details/'+card.photo+'.webp'} alt="" width="800" height="391" /></div>
+        <div className="detail-copy"><h2>{card.title}</h2><p>{card.text}</p>
+          {card.cta && <button className={card.cta === 'book' ? 'gold detail-cta' : 'outlined detail-cta'} onClick={() => act(card.cta!)}>{ctaLabel[card.cta]}</button>}
+        </div>
       </article>)}
     </div>
   </section>;
