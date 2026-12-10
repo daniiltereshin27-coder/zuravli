@@ -71,12 +71,25 @@ html .wash-footer { font-size: 15px; color: #bdb6a9; }
   html .page-link { font-size: 15px; }
 }
 
-/* Шапка: все пункты меню белые, при наведении — золотые */
-html .working-header .page-link,
-html .working-header .header-links > button { color: #faf7f1; text-decoration: none; transition: color .2s; }
-html .working-header .page-link:is(:hover, :focus-visible),
-html .working-header .header-links > button:is(:hover, :focus-visible) { color: var(--gold); text-decoration: none; }
-html .working-header .page-link[aria-current="page"] { color: var(--gold); }
+.working-header nav :is(.page-link, button) {
+  color: #000;
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  text-decoration: none;
+  text-underline-offset: .25em;
+}
+.working-header .header-links > :is(.page-link, button) { padding-inline: clamp(8px, .85vw, 14px); }
+.working-header .page-link[aria-current="page"],
+.working-header nav :is(.page-link, button):is(:hover, :focus-visible, :active) {
+  text-decoration: underline;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .working-header nav :is(.page-link, button) {
+    transition: transform .22s cubic-bezier(.2, .8, .2, 1);
+  }
+  .working-header nav :is(.page-link, button):hover { transform: scale(1.05); }
+}
 
 /* Иконки связи: плавное увеличение при наведении. Растёт только одна иконка,
    прирост (~2,6px на сторону при 29px) меньше зазора между иконками — не наезжают. */

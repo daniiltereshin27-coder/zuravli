@@ -11,7 +11,7 @@ type Props = {
 export function DetailingIntro({ onEstimate, onServices }: Props) {
   return (
     <div className="copy detailing-intro">
-      <p className="location">Красногорск · КП Никольский парк{!service && <span className="open-chip"><i aria-hidden="true" />Работаем до 20:00</span>}</p>
+      <p className="location">Красногорск · КП Никольский парк{!service && <span className="open-chip"><i aria-hidden="true" />Ежедневно до 21-00</span>}</p>
       {service
         ? <h1><span className="service-title">{service.name}</span><br />{service.subject}</h1>
         : <h1><span className="service-title">Мойка и детейлинг</span><br />рядом с домом</h1>}

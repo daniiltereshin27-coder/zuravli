@@ -167,7 +167,7 @@
 
 /* FAQ */
 .faq-section { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
-.faq-section .section-head { position: sticky; top: 40px; }
+.faq-section .section-head { position: sticky; top: calc(var(--header-height) + 40px); }
 .faq-list { border-top: 1px solid #3a362f; }
 .faq-item { border-bottom: 1px solid #3a362f; }
 .faq-item h3 { font: inherit; }

@@ -333,7 +333,7 @@ export function WashPage({onBook}: {onBook: () => void}) {
       </div>
       <dl className="cta-contacts reveal" style={delay(1)}>
         <div><dt>Адрес</dt><dd>Красногорск, КП Никольский парк,<br/>{address}</dd></div>
-        <div><dt>Режим работы</dt><dd>До 20:00</dd></div>
+        <div><dt>Режим работы</dt><dd>Ежедневно до 21-00</dd></div>
         <div><dt>Как добраться</dt><dd><a href={mapsUrl} target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a></dd></div>
       </dl>
     </section>
