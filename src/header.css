@@ -1,0 +1,90 @@
+/* Шапка сайта. Подключается последней и полностью заменяет старые правила .working-header. */
+:root { --header-height: 76px; scroll-padding-top: calc(var(--header-height) + 12px); }
+
+.site-header {
+  position: sticky; top: 0; z-index: 60;
+  height: var(--header-height);
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 0 clamp(16px, 2.4vw, 40px);
+  background: #121110;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.site-logo { display: flex; align-items: center; gap: 14px; flex: none; color: #faf7f1; text-decoration: none; font-size: 19px; font-weight: 600; letter-spacing: .26em; }
+.site-logo img { display: block; width: 40px; height: auto; }
+
+/* Пункты меню на широком экране — золотые «таблетки» */
+.site-nav { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.site-nav-link {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px;
+  border: 1px solid var(--gold); border-radius: 999px; background: var(--gold);
+  color: #17130c; font-size: 15px; font-weight: 600; white-space: nowrap; text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.site-nav-link:hover, .site-nav-link:focus-visible { background: #f3dcae; }
+.site-nav-link[aria-current="page"] { background: transparent; color: var(--gold); }
+
+.site-actions { display: flex; align-items: center; gap: 14px; flex: none; }
+.site-header .contact-icons { gap: 8px; }
+.site-book { min-height: 44px; padding: 0 20px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+
+/* Бургер */
+.burger { display: none; position: relative; width: 44px; height: 44px; border: 1px solid #ffffff2b; border-radius: 10px; }
+.burger span { position: absolute; left: 12px; right: 12px; height: 2px; border-radius: 2px; background: #faf7f1; transition: transform .25s, opacity .2s, top .25s; }
+.burger span:nth-child(1) { top: 14px; }
+.burger span:nth-child(2) { top: 21px; }
+.burger span:nth-child(3) { top: 28px; }
+.open .burger span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.open .burger span:nth-child(2) { opacity: 0; }
+.open .burger span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+
+/* Выпадающая панель */
+.site-menu {
+  position: fixed; left: 0; right: 0; top: var(--header-height); bottom: 0; z-index: 59;
+  display: flex; flex-direction: column; gap: 28px;
+  padding: 18px clamp(16px, 4vw, 40px) calc(24px + env(safe-area-inset-bottom));
+  background: #121110; overflow-y: auto;
+}
+.site-menu[hidden] { display: none; }
+.site-menu nav { display: grid; }
+.site-menu nav a { display: flex; align-items: center; min-height: 58px; border-bottom: 1px solid #ffffff14; color: #faf7f1; font-size: 22px; font-weight: 600; text-decoration: none; }
+.site-menu nav a[aria-current="page"] { color: var(--gold); }
+.site-menu-contacts { display: grid; gap: 10px; color: #d9d3c8; font-size: 16px; line-height: 1.5; }
+.site-menu-contacts p { margin: 0; }
+.site-menu-contacts a { color: var(--gold); }
+.site-menu-contacts .contact-icons { gap: 14px; margin-top: 6px; }
+.site-menu-contacts .contact-icons img, .site-menu-contacts .phone-symbol { width: 40px; height: 40px; }
+.site-menu .gold { width: 100%; min-height: 56px; font-size: 17px; margin-top: auto; }
+html.menu-open, html.menu-open body { overflow: hidden; }
+
+@media (max-width: 1380px) {
+  .site-nav-link { padding: 0 12px; font-size: 14px; }
+  .site-nav { gap: 6px; }
+  .site-logo { font-size: 16px; gap: 10px; }
+  .site-logo img { width: 34px; }
+}
+@media (max-width: 1180px) {
+  .site-nav { display: none; }
+  .burger { display: block; }
+}
+@media (max-width: 540px) {
+  :root { --header-height: 62px; }
+  .site-header { gap: 8px; padding-inline: 12px; }
+  .site-logo { font-size: 13px; letter-spacing: .16em; gap: 7px; }
+  .site-logo img { width: 26px; }
+  .site-actions { gap: 8px; }
+  .site-actions > .contact-icons { display: none; }
+  .site-book { min-height: 42px; padding: 0 14px; font-size: 14px; }
+  .burger { width: 42px; height: 42px; }
+  .burger span:nth-child(1) { top: 13px; }
+  .burger span:nth-child(2) { top: 20px; }
+  .burger span:nth-child(3) { top: 27px; }
+  .open .burger span:nth-child(1), .open .burger span:nth-child(3) { top: 20px; }
+}
+
+/* Старые правила style.css для «header» и «header nav» сильнее по специфичности — перебиваем. */
+header.site-header { display: flex; grid-template-columns: none; height: var(--header-height); }
+header.site-header .site-nav { display: flex; }
+@media (max-width: 1180px) {
+  header.site-header .site-nav { display: none; }
+}

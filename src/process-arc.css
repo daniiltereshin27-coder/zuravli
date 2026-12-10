@@ -73,7 +73,17 @@
 .detail-copy .outlined.detail-cta:hover { background: #ece3cd17; }
 @media (max-width: 540px) {
   /* На телефоне карточки главной — по одной в ряд, чтобы текст и кнопка были крупными. */
-  .home-page .detail-cards { grid-template-columns: 1fr; gap: 26px; --photo-height: 62cqw; }
-  .home-page .detail-copy h2 { font-size: 21px; }
-  .home-page .detail-cta { width: 100%; }
+  .detail-cards { grid-template-columns: 1fr; gap: 26px; --photo-height: 62cqw; }
+  .detail-copy h2 { font-size: 21px; }
+  .detail-cta { width: 100%; }
+}
+
+/* Планшет: текст карточек под фото, а не поверх — иначе заголовки уходят под дугу */
+@media (min-width: 541px) and (max-width: 1100px) {
+  .detail-cards { width: 92%; gap: 20px; --photo-height: 30cqw; --overlap: calc(var(--dial-depth) * .7); padding-bottom: 32px; }
+  .detail-card { display: block; }
+  .detail-photo::after { background: linear-gradient(0deg, #17161455, transparent 45%); }
+  .detail-copy { padding: 16px 2px 0; }
+  .detail-copy h2 { font-size: 22px; }
+  .detail-copy p { font-size: 16px; }
 }

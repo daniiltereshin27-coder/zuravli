@@ -96,12 +96,12 @@ export function ProcessArc({ time, started, onBook }: { time: number; started: b
       </ol>
     </div>
     <div className="detail-cards">
-      {cards.map(card=><article className="detail-card" key={card.photo}>
+      {cards.map((card, i) => { const cta = card.cta ?? (i === 0 ? 'book' : 'prices'); return <article className="detail-card" key={card.photo}>
         <div className="detail-photo"><img src={card.src ?? '/media/details/'+card.photo+'.webp'} alt="" width="800" height="391" /></div>
         <div className="detail-copy"><h2>{card.title}</h2><p>{card.text}</p>
-          {card.cta && <button className={card.cta === 'book' ? 'gold detail-cta' : 'outlined detail-cta'} onClick={() => act(card.cta!)}>{ctaLabel[card.cta]}</button>}
+          <button className={cta === 'book' ? 'gold detail-cta' : 'outlined detail-cta'} onClick={() => act(cta)}>{ctaLabel[cta]}</button>
         </div>
-      </article>)}
+      </article>; })}
     </div>
   </section>;
 }

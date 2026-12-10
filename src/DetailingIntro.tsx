@@ -2,6 +2,7 @@ import {service} from './services';
 const organizationUrl = 'https://yandex.ru/maps/org/zhuravli/1170423485/';
 export const mapsUrl = organizationUrl + '?ll=37.251905%2C55.845219&z=18';
 export const address = 'ул. Александра Блока, 1Б';
+export const hours = 'Ежедневно до 21:00';
 
 type Props = {
   onEstimate: () => void;
@@ -11,14 +12,14 @@ type Props = {
 export function DetailingIntro({ onEstimate, onServices }: Props) {
   return (
     <div className="copy detailing-intro">
-      <p className="location">Красногорск · КП Никольский парк{!service && <span className="open-chip"><i aria-hidden="true" />Ежедневно до 21-00</span>}</p>
+      <p className="location">Красногорск · КП Никольский парк<span className="open-chip"><i aria-hidden="true" />{hours}</span></p>
       {service
         ? <h1><span className="service-title">{service.name}</span><br />{service.subject}</h1>
         : <h1><span className="service-title">Мойка и детейлинг</span><br />рядом с домом</h1>}
       <p className="description">{service?.description ?? <>Ручная мойка <strong className="hero-price">от 650 ₽</strong> за 30 минут. Химчистка, полировка и защита плёнкой в одном боксе.</>}</p>
       <div className="actions">
-        <button className="gold" onClick={onEstimate}>{service ? 'Уточнить стоимость и время' : <>Записаться на мойку</>}</button>
-        <button className="outlined" onClick={onServices}>{service ? 'Услуги и цены' : 'Смотреть цены'}</button>
+        <button className="gold" onClick={onEstimate}>{service ? 'Записаться' : 'Записаться на мойку'}</button>
+        <button className="outlined" onClick={onServices}>Смотреть цены</button>
       </div>
       <a className="maps-card" href={organizationUrl + 'reviews/'} target="_blank" rel="noopener noreferrer"
          aria-label="Отзывы в Яндекс Картах. Рейтинг 5,0, 610 оценок">
