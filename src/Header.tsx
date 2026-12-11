@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {service, services, servicePath} from './services';
 import {ContactIcons} from './ContactIcons';
 import {address, hours, mapsUrl} from './DetailingIntro';
@@ -8,6 +8,43 @@ const getLinks = () => [
   {href: '/', label: 'Мойка', current: !service},
   ...services.map(item => ({href: servicePath(item.slug), label: item.navLabel ?? item.name, current: item === service})),
 ];
+
+function PillNav({onContacts}: {onContacts: () => void}) {
+  const links = getLinks();
+  const nav = useRef<HTMLElement>(null);
+  const [hovered, setHovered] = useState<HTMLElement | null>(null);
+  const [focused, setFocused] = useState<HTMLElement | null>(null);
+  const current = service?.slug;
+
+  useLayoutEffect(() => {
+    const bar = nav.current!;
+    const target = hovered ?? focused ?? bar.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!target) return;
+    const position = () => {
+      bar.style.setProperty('--pill-x', target.offsetLeft + 'px');
+      bar.style.setProperty('--pill-width', target.offsetWidth + 'px');
+    };
+    position();
+    const observer = new ResizeObserver(position);
+    bar.querySelectorAll('.site-nav-link').forEach(item => observer.observe(item));
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, [hovered, focused, current]);
+
+  return <nav className="site-nav" ref={nav} aria-label="Основная навигация"
+    onPointerOver={e => {
+      if (e.pointerType === 'touch') return;
+      setHovered((e.target as Element).closest<HTMLElement>('.site-nav-link'));
+    }}
+    onPointerLeave={() => setHovered(null)}
+    onFocus={e => setFocused(e.target.matches(':focus-visible') ? e.target : null)}
+    onBlur={() => setFocused(null)}>
+    <span className="nav-glider" aria-hidden="true"/>
+    {links.map(l => <a key={l.href} className="site-nav-link" href={l.href}
+      aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
+    <button className="site-nav-link" onClick={onContacts}>Контакты</button>
+  </nav>;
+}
 
 /**
  * Шапка сайта. На широком экране — всё в одну строку; до 1180px пункты меню
@@ -37,10 +74,7 @@ export function Header({onBook, onContacts}: {onBook: () => void; onContacts: ()
       <img src="/icons/zhuravli-crane.svg" width="46" height="45" alt=""/>
       <span>ЖУРАВЛИ</span>
     </a>
-    <nav className="site-nav" aria-label="Основная навигация">
-      {links.map(l => <a key={l.href} className="site-nav-link" href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
-      <button className="site-nav-link" onClick={onContacts}>Контакты</button>
-    </nav>
+    <PillNav onContacts={onContacts}/>
     <div className="site-actions">
       <ContactIcons/>
       <button className="outlined site-book" onClick={onBook}>Записаться</button>
