@@ -5,18 +5,17 @@ export const mediaDirectory = () => service ? '/media/' + service.slug : '/media
 const filmUrl = () => service ? mediaDirectory() + '/process.mp4' : '/media/v3/process.mp4';
 type State = 'poster' | 'playing' | 'paused' | 'error';
 type Connection = EventTarget & {saveData?: boolean};
-const connection = (navigator as Navigator & {connection?: Connection}).connection;
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const prefersPoster = () => reducedMotion.matches || Boolean(connection?.saveData);
-
 export function useFilm() {
   const video = useRef<HTMLVideoElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<State>('poster');
   const [time, setTime] = useState(0);
-  const [still, setStill] = useState(prefersPoster);
+  const [still, setStill] = useState(false);
 
   useEffect(() => {
+    const connection = (navigator as Navigator & {connection?: Connection}).connection;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const prefersPoster = () => reducedMotion.matches || Boolean(connection?.saveData);
     const player = video.current!;
     const poster = scene.current!.querySelector('picture img') as HTMLImageElement;
     let visible = false;

@@ -1,11 +1,5 @@
 import {service} from './services';
-const organizationUrl = 'https://yandex.ru/maps/org/zhuravli/1170423485/';
-export const mapsUrl = organizationUrl + '?ll=37.251905%2C55.845219&z=18';
-export const address = 'ул. Александра Блока, 1Б';
-export const hours = 'Ежедневно до 21:00';
-
-export const routeUrl = 'https://yandex.ru/maps/?rtext=~55.845219%2C37.251905&rtt=auto';
-
+import {organizationUrl, mapsUrl, address, hours} from './business';
 /** Карточка рейтинга в Яндекс Картах. */
 export function MapsCard() {
   return (
@@ -33,7 +27,7 @@ export function DetailingIntro({ onEstimate, onServices }: Props) {
       {service
         ? <h1><span className="service-title">{service.name}</span>{' '}<br />{service.subject}</h1>
         : <h1><span className="service-title">Автомойка и детейлинг</span>{' '}<br />рядом с домом</h1>}
-      <p className="description">{service?.description ?? <>Ручная мойка <strong className="hero-price">от 650 ₽</strong> за 30 минут. Химчистка, полировка и защита плёнкой в одном боксе.</>}</p>
+      <p className="description">{service?.description ?? <>В «Журавлях» двухфазная ручная мойка стоит ориентировочно <strong className="hero-price">от 650 ₽</strong>. Здесь же можно заказать химчистку, полировку и защиту плёнкой.</>}</p>
       <div className="actions">
         <button className="gold" onClick={onEstimate}>{service ? 'Записаться' : 'Записаться на мойку'}</button>
         <button className="outlined" onClick={onServices}>Смотреть цены</button>

@@ -1,7 +1,7 @@
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {service, services, servicePath, contactsPath, isContactsPage} from './services';
 import {ContactIcons} from './ContactIcons';
-import {address, hours, mapsUrl} from './DetailingIntro';
+import {address, hours, mapsUrl} from './business';
 
 /** Пункты меню: мойка (главная) и страницы услуг. Считаются при каждом рендере — страница меняется без перезагрузки. */
 const getLinks = () => [

@@ -2,7 +2,8 @@ import {useRef, type CSSProperties} from 'react';
 import {IconClock, IconMapPin, IconMessageCircle} from '@tabler/icons-react';
 import {ContactIcons} from './ContactIcons';
 import {crossCards} from './content';
-import {MapsCard, address, hours, mapsUrl, routeUrl} from './DetailingIntro';
+import {MapsCard} from './DetailingIntro';
+import {address, hours, mapsUrl, routeUrl} from './business';
 import {useReveal} from './motion';
 import './wash-page.css';
 import './contacts.css';
@@ -27,7 +28,7 @@ export function ContactsPage({onBook}: {onBook: () => void}) {
       <div className="copy detailing-intro">
         <p className="location">Красногорск · КП Никольский парк<span className="open-chip"><i aria-hidden="true"/>{hours}</span></p>
         <h1><span className="service-title">Контакты</span>{' '}<br/>автомойки «Журавли»</h1>
-        <p className="description">Мы внутри КП Никольский парк: соседям до нас пара минут пешком. Запишитесь на удобное время, а если бокс свободен, примем и без записи.</p>
+        <p className="description">Автомойка «Журавли» находится в Красногорске, в КП Никольский парк, по адресу {address}. Здесь можно помыть автомобиль, заказать детейлинг или сезонную замену колёс.</p>
         <div className="actions">
           <button className="gold" onClick={onBook}>Записаться на время</button>
           <a className="outlined button-link" href={routeUrl} {...external}>Построить маршрут</a>

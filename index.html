@@ -3,13 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#151413">
   <link rel="icon" href="/drop.svg">
   <link rel="preload" as="font" type="font/woff2" href="/design-fonts/manrope-cyrillic.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/design-fonts/manrope-latin.woff2" crossorigin>
   <script>
-    // The static host serves this document for every service URL.
     // Fetch only the poster that this visit will display.
     {
       const service = location.pathname.match(/^\/uslugi\/(khimchistka|polirovka|zashchita-plenkoy|shinomontazh)\/?$/);
@@ -25,8 +23,19 @@
       document.head.append(link);
     }
   </script>
+  <!--page-head-->
+  <meta name="robots" content="noindex,follow">
   <title>Автомойка и детейлинг в Красногорске, КП Никольский парк — Журавли</title>
   <meta name="description" content="Ручная мойка без щёток от 650 ₽ в КП Никольский парк, Красногорск. Запись на время: оставьте машину — напишем, когда готово. Химчистка, полировка, шиномонтаж.">
+  <!--end-page-head-->
+  <noscript><style>
+    @media(max-width:1180px){
+      html.arc-page header.site-header{position:relative;display:block;height:auto;padding-block:12px}
+      html.arc-page header.site-header .site-nav{display:flex;flex-wrap:wrap;border-radius:16px;margin-block-start:12px}
+      html.arc-page .site-header .site-actions{display:none}
+    }
+    html .mobile-bar,html .class-tabs,html .music-button,html .nav-glider{display:none}
+  </style></noscript>
 </head>
 <body style="margin:0;background:#121211">
   <div id="root"></div>

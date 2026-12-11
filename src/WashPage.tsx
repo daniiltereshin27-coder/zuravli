@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import {crossCards, type PageContent, type Price} from './content';
-import {address, hours, mapsUrl} from './DetailingIntro';
+import {address, hours, mapsUrl} from './business';
 import {AnimatedNumber, reduceMotion, useReveal} from './motion';
 import {Compare} from './ui/compare';
 import {ContactIcons} from './ContactIcons';
@@ -73,7 +73,6 @@ export function WashPage({onBook, page}: {onBook: () => void; page: PageContent}
   const {prices: p} = page;
   const root = useRef<HTMLDivElement>(null);
   const [carClass, setCarClass] = useState(0);
-  const [openFaq, setOpenFaq] = useState(0);
   useReveal(root);
 
   return <div className="wash-page" ref={root}>
@@ -110,6 +109,7 @@ export function WashPage({onBook, page}: {onBook: () => void; page: PageContent}
           {p.classes.map((name, i) => <button key={name} role="tab" aria-selected={carClass === i} onClick={() => setCarClass(i)}>{name}</button>)}
           <span className="tab-glider" style={{'--tab': carClass, '--tab-col': carClass % 2, '--tab-row': Math.floor(carClass / 2)} as CSSProperties} aria-hidden="true"/>
         </div>}/>
+      <p className="price-note">Цены ориентировочные. Стоимость и время работ уточняйте перед визитом.</p>
       <div className={'package-grid cols-' + p.packages.length} style={{'--cols': p.packages.length} as CSSProperties}>
         {p.packages.map((item, i) => <article key={item.name} className={'package-card reveal' + (item.featured ? ' featured' : '')} style={delay(i)}>
           {item.featured && <span className="price-badge">Чаще всего выбирают</span>}
@@ -129,6 +129,16 @@ export function WashPage({onBook, page}: {onBook: () => void; page: PageContent}
           <button className={item.featured ? 'gold' : 'outlined'} onClick={onBook}>Записаться</button>
         </article>)}
       </div>
+
+      <details className="price-matrix">
+        <summary>Сравнить цены по всем категориям</summary>
+        <div className="price-matrix-scroll"><table>
+          <caption>{p.title}. Ориентировочная стоимость пакетов, от ₽</caption>
+          <thead><tr><th scope="col">Пакет</th>{p.classes.map(name => <th key={name} scope="col">{name}</th>)}</tr></thead>
+          <tbody>{p.packages.map(item => <tr key={item.name}><th scope="row">{item.name}</th>
+            {item.values.map((value, i) => <td key={p.classes[i]}>{value.toLocaleString('ru-RU')}</td>)}</tr>)}</tbody>
+        </table></div>
+      </details>
 
       <div className="extras reveal">
         <div className="extras-head">
@@ -211,13 +221,10 @@ export function WashPage({onBook, page}: {onBook: () => void; page: PageContent}
     <section className="wash-section faq-section" aria-labelledby="faq-title">
       <Head id="faq-title" title={page.faqTitle} lead="Не нашли ответ? Напишите нам в мессенджер."/>
       <div className="faq-list reveal">
-        {page.faq.map((item, i) => {
-          const open = openFaq === i;
-          return <div key={item.q} className={'faq-item' + (open ? ' open' : '')}>
-            <h3><button aria-expanded={open} aria-controls={'faq-' + i} onClick={() => setOpenFaq(open ? -1 : i)}>{item.q}<span aria-hidden="true"/></button></h3>
-            <div className="faq-answer" id={'faq-' + i} inert={!open}><div><p>{item.a}</p></div></div>
-          </div>;
-        })}
+        {page.faq.map((item, i) => <details className="faq-item" name="service-faq" open={i === 0} key={item.q}>
+          <summary>{item.q}<span aria-hidden="true"/></summary>
+          <div className="faq-answer"><p>{item.a}</p></div>
+        </details>)}
       </div>
     </section>
 

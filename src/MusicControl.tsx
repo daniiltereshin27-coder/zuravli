@@ -44,7 +44,7 @@ function getPlayer() {
   player = new Audio();
   player.loop = true;
   player.volume = 0.48;
-  player.preload = 'auto';
+  player.preload = 'none';
   const saved = Number(read(() => sessionStorage, positionKey));
   if (saved > 0) {
     player.addEventListener('loadedmetadata', () => {

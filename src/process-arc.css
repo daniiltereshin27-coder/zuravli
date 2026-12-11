@@ -7,7 +7,7 @@
   min-height: clamp(570px,75svh,870px);
   padding-block: 30px calc(var(--dial-depth) + 32px);
 }
-.arc-page .transport { bottom: calc(var(--dial-depth) + 14px); }
+.arc-page .transport { z-index: 1; bottom: calc(var(--dial-depth) + 14px); }
 .process-showcase { position: relative; container-type: inline-size; }
 .process-dial { position: relative; height: calc(var(--dial-depth) + var(--band-thickness)); margin-top: calc(-1 * var(--dial-depth)); pointer-events: none; z-index: 1; }
 .dial-surface, .dial-labels { position: absolute; inset: 0; width: 100%; height: 100%; }

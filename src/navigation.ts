@@ -1,5 +1,5 @@
 import {flushSync} from 'react-dom';
-import {isSitePage, mediaFor, setPage} from './services';
+import {contactsPath, isSitePage, mediaFor, setPage} from './services';
 
 /**
  * Переходы между страницами сайта без перезагрузки документа.
@@ -8,17 +8,16 @@ import {isSitePage, mediaFor, setPage} from './services';
  */
 type Render = (path: string) => void;
 
-export const homeMeta = {
-  title: 'Автомойка и детейлинг в Красногорске, КП Никольский парк — Журавли',
-  description: 'Ручная мойка без щёток от 650 ₽ в КП Никольский парк, Красногорск. Запись на время: оставьте машину — напишем, когда готово. Химчистка, полировка, шиномонтаж.',
-};
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 type ViewTransitionDocument = Document & {startViewTransition?: (update: () => Promise<void> | void) => {finished: Promise<void>}};
 
 /** Подгружает постер первого экрана заранее, чтобы новая страница появилась уже с картинкой. */
 const posters = new Map<string, Promise<void>>();
 function preloadPoster(path: string) {
-  const src = mediaFor(path) + '/entry.webp';
+  const connection = (navigator as Navigator & {connection?: {saveData?: boolean}}).connection;
+  const still = path.replace(/\/$/, '') === contactsPath || reducedMotion() || connection?.saveData;
+  const poster = still ? (matchMedia('(max-width:760px)').matches ? 'mobile' : 'finish') : 'entry';
+  const src = mediaFor(path) + '/' + poster + '.webp';
   if (!posters.has(src)) {
     const img = new Image();
     img.fetchPriority = 'high';

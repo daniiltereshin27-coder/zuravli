@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 
-export const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Добавляет класс .in элементам .reveal внутри корня, когда они попадают в экран. */
 export function useReveal(root: React.RefObject<HTMLElement | null>) {
@@ -28,7 +28,7 @@ function easeOut(t: number) { return 1 - Math.pow(1 - t, 3); }
 export function AnimatedNumber({value, format = (n: number) => n.toLocaleString('ru-RU'), from = 0}: {value: number; format?: (n: number) => string; from?: number}) {
   const ref = useRef<HTMLSpanElement>(null);
   const shown = useRef(from);
-  const [text, setText] = useState(format(from));
+  const [text, setText] = useState(format(value));
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const el = ref.current!;

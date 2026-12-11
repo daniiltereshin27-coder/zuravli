@@ -16,8 +16,8 @@
 .gold-text { color: #edc778; }
 
 /* Появление при прокрутке */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
-.reveal.in { opacity: 1; transform: none; }
+.interactive .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.interactive .reveal.in { opacity: 1; transform: none; }
 
 /* Первый экран главной: мягкое появление текста */
 .home-page .detailing-intro > * { animation: hero-in 1s var(--ease, cubic-bezier(.2,.7,.2,1)) both; }
@@ -171,12 +171,12 @@
 .faq-list { border-top: 1px solid #3a362f; }
 .faq-item { border-bottom: 1px solid #3a362f; }
 .faq-item h3 { font: inherit; }
-.faq-item button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; text-align: left; font-size: clamp(17px, 1.35vw, 23px); font-weight: 600; letter-spacing: -.02em; transition: color .2s; }
-.faq-item button span { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #6e6049; border-radius: 50%; color: #edc778; font-size: 22px; font-weight: 400; transition: transform .35s var(--ease), background .3s, color .3s; }
-.faq-item.open button span { transform: rotate(45deg); background: #edc778; color: #211b12; }
-.faq-item button:hover { color: var(--gold); }
-.faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
-.faq-item.open .faq-answer { grid-template-rows: 1fr; }
+.faq-item summary { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; text-align: left; font-size: clamp(17px, 1.35vw, 23px); font-weight: 600; letter-spacing: -.02em; transition: color .2s; }
+.faq-item summary span { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #6e6049; border-radius: 50%; color: #edc778; font-size: 22px; font-weight: 400; transition: transform .35s var(--ease), background .3s, color .3s; }
+.faq-item[open] summary span { transform: rotate(45deg); background: #edc778; color: #211b12; }
+.faq-item summary:hover { color: var(--gold); }
+.faq-answer { display: grid; grid-template-rows: 1fr; }
+.faq-item[open] .faq-answer { grid-template-rows: 1fr; }
 .faq-answer > div { overflow: hidden; }
 .faq-answer p { margin: 0 0 26px; max-width: 62ch; font-size: 16px; line-height: 1.55; color: var(--muted); }
 
@@ -240,7 +240,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .membership-ticks span { opacity: 1; transform: none; transition: none; }
+  .interactive .reveal, .membership-ticks span { opacity: 1; transform: none; transition: none; }
   .detailing-copy, .detailing-card:hover .detailing-copy { transition: none; transform: none; }
   .home-page .detailing-intro > * { animation: none; }
   .open-chip i { animation: none; }
@@ -348,4 +348,15 @@
 
 /* Заголовок только для поисковиков и скринридеров. */
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.faq-item button span::before { content: '+'; }
+.faq-item summary span::before { content: '+'; }
+
+
+.faq-item summary, .price-matrix summary { cursor: pointer; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.price-note, .price-matrix caption { color: var(--muted); line-height: 1.5; }
+.price-matrix { margin-block: 24px; }
+.price-matrix summary { color: var(--gold); padding-block: 10px; }
+.price-matrix-scroll { overflow-x: auto; }
+.price-matrix table { border-collapse: collapse; width: 100%; }
+.price-matrix caption { padding: 12px 0; text-align: left; }
+.price-matrix :is(td, th) { padding: 10px; text-align: left; border-bottom: 1px solid var(--line); }
