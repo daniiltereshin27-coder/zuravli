@@ -9,7 +9,13 @@ export function useReveal(root: React.RefObject<HTMLElement | null>) {
     if (!items) return;
     if (reduceMotion()) { items.forEach(el => el.classList.add('in')); return; }
     const io = new IntersectionObserver(entries => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      for (const e of entries) if (e.isIntersecting) {
+        // В горизонтальной карусели показываем все карточки сразу, иначе они «выезжают» при свайпе.
+        const parent = e.target.parentElement;
+        const row = parent && /auto|scroll/.test(getComputedStyle(parent).overflowX)
+          ? Array.from(parent.children).filter(el => el.classList.contains('reveal')) : [e.target];
+        row.forEach(el => { el.classList.add('in'); io.unobserve(el); });
+      }
     }, {rootMargin: '0px 0px -12% 0px', threshold: 0.12});
     items.forEach(el => io.observe(el));
     return () => io.disconnect();

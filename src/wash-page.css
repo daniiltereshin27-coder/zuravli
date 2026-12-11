@@ -208,8 +208,10 @@
   .wash-facts { grid-template-columns: 1fr 1fr; margin-top: 8px; }
   .wash-facts > :nth-child(3) { border-left: 0; }
   .wash-facts > :nth-child(n+3) { border-top: 1px solid #3a362f; }
-  .class-tabs { width: 100%; grid-template-columns: repeat(4, 1fr); }
-  .class-tabs button { padding: 0 4px; font-size: 13px; }
+  /* На телефоне названия классов не влезают в одну строку: сетка 2×2, подсветка ездит по обеим осям. */
+  .class-tabs { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 46px; }
+  .class-tabs button { min-width: 0; min-height: 0; height: 46px; padding: 0 8px; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tab-glider { width: calc((100% - 10px) / 2); height: 46px; bottom: auto; transform: translate(calc(var(--tab-col) * 100%), calc(var(--tab-row) * 100%)); }
   .membership { display: block; min-height: 0; padding-top: 0; }
   .membership::before { display: none; }
   .membership-bg { position: relative; z-index: 0; display: block; width: calc(100% + 2 * var(--margin)); height: auto; aspect-ratio: 4 / 3; margin: 0 calc(-1 * var(--margin)) 32px; object-position: 75% 50%; mask-image: linear-gradient(180deg, black 70%, transparent); }

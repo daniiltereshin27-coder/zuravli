@@ -123,7 +123,7 @@ export function WashPage({onBook, page}: {onBook: () => void; page: PageContent}
       <Head id="prices-title" title={p.title} row
         aside={<div className="class-tabs reveal" role="tablist" aria-label={p.tabsLabel}>
           {p.classes.map((name, i) => <button key={name} role="tab" aria-selected={carClass === i} onClick={() => setCarClass(i)}>{name}</button>)}
-          <span className="tab-glider" style={{'--tab': carClass} as CSSProperties} aria-hidden="true"/>
+          <span className="tab-glider" style={{'--tab': carClass, '--tab-col': carClass % 2, '--tab-row': Math.floor(carClass / 2)} as CSSProperties} aria-hidden="true"/>
         </div>}/>
       <div className={'package-grid cols-' + p.packages.length} style={{'--cols': p.packages.length} as CSSProperties}>
         {p.packages.map((item, i) => <article key={item.name} className={'package-card reveal' + (item.featured ? ' featured' : '')} style={delay(i)}>
