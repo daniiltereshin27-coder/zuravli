@@ -1,5 +1,6 @@
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {service, services, servicePath, contactsPath, isContactsPage} from './services';
+import {MusicControl} from './MusicControl';
 import {ContactIcons} from './ContactIcons';
 import {address, hours, mapsUrl} from './business';
 
@@ -51,7 +52,7 @@ function PillNav() {
  * уходят в выпадающую панель за кнопкой-бургером, в строке остаются логотип,
  * иконки связи и «Записаться».
  */
-export function Header({onBook, onContacts}: {onBook: () => void; onContacts: () => void}) {
+export function Header({onBook, onContacts, mobileMusic}: {mobileMusic: boolean; onBook: () => void; onContacts: () => void}) {
   const [open, setOpen] = useState(false);
   const links = getLinks();
 
@@ -77,6 +78,7 @@ export function Header({onBook, onContacts}: {onBook: () => void; onContacts: ()
     <PillNav/>
     <div className="site-actions">
       <ContactIcons/>
+      {mobileMusic && <MusicControl/>}
       <button className="outlined site-book" onClick={onBook}>Записаться</button>
       <button className="burger" aria-expanded={open} aria-controls="site-menu" aria-label={open ? 'Закрыть меню' : 'Открыть меню'} onClick={() => setOpen(!open)}>
         <span aria-hidden="true"/><span aria-hidden="true"/><span aria-hidden="true"/>

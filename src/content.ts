@@ -15,7 +15,6 @@ import {
 export type Price = number | number[];
 export type Point = {icon: Icon; title: string; text: string};
 export type Card = {photo: string; title: string; text: string};
-export type Review = {name: string; date: string; text: string};
 export type Package = {name: string; lead: string; time: string; values: number[]; featured?: boolean};
 
 export type PageContent = {
@@ -35,7 +34,6 @@ export type PageContent = {
   care: {title: string; lead: string; dir: string; items: Card[]};
   cross: {title: string; lead: string};
   membership?: boolean;
-  reviews: Review[];
   faqTitle: string;
   faq: {q: string; a: string}[];
   cta: {title: string; lead: string; button: string};
@@ -44,18 +42,21 @@ export type PageContent = {
 const carClasses = ['Седан', 'Кроссовер', 'Внедорожник', 'Минивэн'];
 const all = (n: number) => Array.from({length: n}, (_, i) => i);
 
-// Настоящие отзывы из Яндекс Карт (оценка 5). Цитаты дословно, сокращения — «…». Сверено 9 декабря 2026.
-const R = {
-  garelin: {name: 'Дмитрий Гарелин', date: '2 января 2024', text: 'Моют качественно, средний ценовой сегмент. Предлагают уместные доп услуги с пояснением, что и для чего (не навязывают). … Если большая очередь, предлогают оставить ключи, можно уехать или уйти по своим делам, потом забрать чистую машину, несколько раз так делал, без нареканий.'},
-  robert: {name: 'Robert California', date: '31 октября 2026', text: 'Записались на время на шиномонтаж, машина большая и тяжёлая (Танк 400), обслужили даже раньше. Качественно, вежливо, отличная зона ожидания. По персоналу и работе виден профессионализм.'},
-  pecherkin: {name: 'Сергей Печёркин', date: '8 ноября 2026', text: 'Отличная мойка, года три пользуюсь, ни одного нарекания. … У меня три из четырех дисков уже не совсем круглые. Однако это не помешало мастеру идеально отбалансировать колеса.'},
-  starodubtsev: {name: 'Никита Стародубцев', date: '3 ноября 2025', text: 'Отличный шиномонтаж, давно не встречал таких профессионалов, рассказали, покачали, исправили дефект, могут помочь и по адекватной цене! Спасибо, буду рекомендовать друзьям!'},
-  oksana: {name: 'Oksana', date: '4 февраля 2024', text: 'Делала химчистку салона и мойка авто. Всё на высшем уровне. И приемлемо по цене. Конечно только ждать приходится. Но оно того стоит.'},
-  klochkova: {name: 'Людмила Клочкова', date: '31 марта 2025', text: 'Благодарю за всегда отличный сервис! Машина выглядит идеально, а ваше дружелюбие и внимание к деталям делают посещение автомойки приятным ритуалом. Так держать!'},
-  valentina: {name: 'Валентина Г.', date: '10 февраля 2020', text: 'Здесь не как везде моют машины, здесь моют качественно, не торопясь, со знанием своего дела, и главное сохраняют, и улучшают покрытие твоего авто, в первозданном виде!'},
-  aleksey: {name: 'Алексей', date: '6 февраля 2020', text: 'Очень редко можно встретить мойку такого уровня.! … Здесь всегда душа спокойна, и на сердце нет тревоги, потому что работают профессионалы, с дорогой немецкой химией…'},
-  lisitsyna: {name: 'Лисицына Юлия', date: '7 сентября 2025', text: 'Самая лучшая мойка в Красногорске! Все качественно, быстро и с заботой о вашем авто)'},
-};
+// Фрагменты опубликованных отзывов. Идентификаторы из Яндекс Карт открывают оригинал.
+export const reviews = [
+  {
+    name: 'Екатерина Ильина', date: '31 июля 2025', text: 'Машина всегда аккуратно и чисто вымыта.',
+    publicId: 'j9yd96db6jvpbpm0kxxmc8amd0', reviewId: 'D8TQjQ7LugUR08qUclkXOT4BYPznPei_S',
+  },
+  {
+    name: 'Zelimkhan Lechiev', date: '13 января 2024', text: 'Были морозы, но ничего не замёрзло, благодаря тщательной сушке.',
+    publicId: '53zcq4jjtd63u6hdmnxeau2y70', reviewId: '-h-nGQ5MSim5B7Z9diifV9KeKoJBh7n6',
+  },
+  {
+    name: 'Aleksei Manuilov', date: '3 августа 2023', text: 'После химчистки авто как из салона. Все сделали аккуратно.',
+    publicId: 'cqne0p2nyq1qtdxd4w1ghy89v8', reviewId: '7EtR1GzAEDsfQgdy-Af6teigaSJPMdtbA',
+  },
+];
 
 const handoverSteps = (work: string, done: string) => [
   {title: 'Запишитесь на время', text: 'В мессенджере или по телефону. Подберём удобный день и час.'},
@@ -143,7 +144,6 @@ export const pages: Record<string, PageContent> = {
     },
     cross: {title: 'Пока машина у нас, можно сделать больше, чем мойку', lead: 'Химчистка, полировка, плёнка и шиномонтаж в том же боксе. Никуда не нужно ехать.'},
     membership: true,
-    reviews: [R.garelin, R.robert, R.pecherkin],
     faqTitle: 'Вопросы о мойке',
     faq: [
       {q: 'Где находится автомойка «Журавли»?', a: `Автомойка находится в Красногорске, в КП Никольский парк, по адресу ${address}. На странице «Контакты» есть карта и ссылка на автомобильный маршрут.`},
@@ -226,7 +226,6 @@ export const pages: Record<string, PageContent> = {
       ],
     },
     cross: {title: 'Пока салон сохнет, можно сделать ещё', lead: 'Мойка кузова, полировка, плёнка и шиномонтаж в том же боксе.'},
-    reviews: [R.oksana, R.klochkova, R.garelin],
     faqTitle: 'Вопросы о химчистке салона',
     faq: [
       {q: 'Сколько длится химчистка?', a: 'Сиденья или пол — около 3 часов. Весь салон с сушкой — рабочий день: сдали утром, забрали вечером.'},
@@ -306,7 +305,6 @@ export const pages: Record<string, PageContent> = {
       ],
     },
     cross: {title: 'Пока машина у нас, можно сделать ещё', lead: 'Мойка, химчистка, защитная плёнка и шиномонтаж в том же боксе.'},
-    reviews: [R.valentina, R.aleksey, R.garelin],
     faqTitle: 'Вопросы о полировке кузова',
     faq: [
       {q: 'Сколько держится результат?', a: 'Убранные царапины не возвращаются. Новые появляются от щёток и грязных тряпок, поэтому после полировки лучше мыть машину руками.'},
@@ -387,7 +385,6 @@ export const pages: Record<string, PageContent> = {
       ],
     },
     cross: {title: 'Пока машина у нас, можно сделать ещё', lead: 'Мойка, химчистка, полировка и шиномонтаж в том же боксе.'},
-    reviews: [R.aleksey, R.lisitsyna, R.garelin],
     faqTitle: 'Вопросы об оклейке плёнкой',
     faq: [
       {q: 'Сколько служит плёнка?', a: 'Полиуретановая плёнка служит 5–10 лет в зависимости от марки и условий. Не желтеет и не трескается.'},
@@ -466,7 +463,6 @@ export const pages: Record<string, PageContent> = {
       ],
     },
     cross: {title: 'Пока меняем колёса, можно сделать ещё', lead: 'Мойка, химчистка, полировка и плёнка в том же боксе.'},
-    reviews: [R.robert, R.pecherkin, R.starodubtsev],
     faqTitle: 'Вопросы о шиномонтаже',
     faq: [
       {q: 'Сколько длится сезонная замена колёс?', a: 'Перестановка колёс в сборе — около 20 минут, сезонная замена с балансировкой — около 40 минут.'},
@@ -483,10 +479,10 @@ export const pages: Record<string, PageContent> = {
 export const pageList = Object.values(pages);
 export const lookupPage = (slug?: string) => pages[slug ?? 'wash'] ?? pages.wash;
 /** Карточки «можно сделать ещё»: все страницы, кроме текущей. */
-export const crossCards: {key: string; href: string; title: string; tag: string; text?: string; photo: string; icon: Icon}[] = [
+export const crossCards: {key: string; href: string; title: string; tag?: string; text?: string; photo: string; icon: Icon}[] = [
   {key: 'wash', href: '/', title: 'Мойка', tag: 'Руками, без щёток', text: 'Кузов за 30 минут, комплексная за полтора часа.', photo: '/media/wash/after.webp', icon: IconDroplet},
-  {key: 'khimchistka', href: '/uslugi/khimchistka', title: 'Химчистка', tag: 'Пятна, запахи, шерсть', text: 'Сдали утром, забрали вечером.', photo: '/media/services/khimchistka.webp', icon: IconArmchair},
+  {key: 'khimchistka', href: '/uslugi/khimchistka', title: 'Химчистка', text: 'Сдали утром, забрали вечером.', photo: '/media/services/khimchistka.webp', icon: IconArmchair},
   {key: 'polirovka', href: '/uslugi/polirovka', title: 'Полировка', tag: 'Блеск без паутинки', photo: '/media/services/polirovka.webp', icon: IconSparkles},
   {key: 'zashchita-plenkoy', href: '/uslugi/zashchita-plenkoy', title: 'Защита плёнкой', tag: 'Защита от сколов', photo: '/media/services/plenka.webp', icon: IconShieldCheck},
-  {key: 'shinomontazh', href: '/uslugi/shinomontazh', title: 'Шиномонтаж', tag: 'Сезонная смена колёс', photo: '/media/services/shinomontazh.webp', icon: IconWheel},
+  {key: 'shinomontazh', href: '/uslugi/shinomontazh', title: 'Шиномонтаж', photo: '/media/services/shinomontazh.webp', icon: IconWheel},
 ];

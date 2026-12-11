@@ -1,13 +1,13 @@
 import {useEffect, useRef, useState, type CSSProperties} from 'react';
-import {crossCards, type PageContent, type Price} from './content';
-import {address, hours, mapsUrl} from './business';
+import {crossCards, reviews, type PageContent, type Price} from './content';
+import {address, hours, mapsUrl, organizationUrl} from './business';
 import {AnimatedNumber, reduceMotion, useReveal} from './motion';
 import {Compare} from './ui/compare';
 import {ContactIcons} from './ContactIcons';
 import {IconCheck, IconHomeHeart, IconMinus} from '@tabler/icons-react';
 import './wash-page.css';
 
-const reviewsUrl = 'https://yandex.ru/maps/org/zhuravli/1170423485/reviews/';
+const reviewsUrl = organizationUrl + 'reviews/';
 const priceFor = (p: Price, c: number) => Array.isArray(p) ? p[c] : p;
 const scrollToPrices = () => document.getElementById('prices')?.scrollIntoView({behavior: 'smooth'});
 
@@ -130,16 +130,6 @@ export function WashPage({onBook, page}: {onBook: () => void; page: PageContent}
         </article>)}
       </div>
 
-      <details className="price-matrix">
-        <summary>Сравнить цены по всем категориям</summary>
-        <div className="price-matrix-scroll"><table>
-          <caption>{p.title}. Ориентировочная стоимость пакетов, от ₽</caption>
-          <thead><tr><th scope="col">Пакет</th>{p.classes.map(name => <th key={name} scope="col">{name}</th>)}</tr></thead>
-          <tbody>{p.packages.map(item => <tr key={item.name}><th scope="row">{item.name}</th>
-            {item.values.map((value, i) => <td key={p.classes[i]}>{value.toLocaleString('ru-RU')}</td>)}</tr>)}</tbody>
-        </table></div>
-      </details>
-
       <div className="extras reveal">
         <div className="extras-head">
           <h3>Дополнительные услуги</h3>
@@ -184,7 +174,7 @@ export function WashPage({onBook, page}: {onBook: () => void; page: PageContent}
             <img src={item.photo} alt="" loading="lazy"/>
             <span className="detailing-copy">
               <span className="detailing-icon" aria-hidden="true"><item.icon stroke={1.75}/></span>
-              <span className="detailing-tag">{item.tag}</span>
+              {item.tag && <span className="detailing-tag">{item.tag}</span>}
               <strong>{item.title}</strong>
               {i === 0 && item.text && <span className="detailing-text">{item.text}</span>}
               <span className="detailing-more">Подробнее</span>
@@ -206,15 +196,21 @@ export function WashPage({onBook, page}: {onBook: () => void; page: PageContent}
     </section>}
 
     <section className="wash-section alt" aria-labelledby="reviews-title">
-      <Head id="reviews-title" title="Нам доверяют соседи" row
+      <Head id="reviews-title" title="Отзывы о «Журавлях»" row
         aside={<a className="rating-pill reveal" href={reviewsUrl} target="_blank" rel="noopener noreferrer">
-          <strong>5,0</strong><span className="stars" aria-hidden="true">★★★★★</span><span>610 оценок в Яндекс Картах</span>
+          <strong>5,0</strong><span className="stars" aria-hidden="true">★★★★★</span><span>Все отзывы на Яндекс Картах</span>
         </a>}/>
       <div className="review-grid">
-        {page.reviews.map((r, i) => <figure key={r.name} className="review-card reveal" style={delay(i)}>
-          <blockquote>{r.text}</blockquote>
-          <figcaption><span><strong>{r.name}</strong><small>Яндекс Карты, {r.date}</small></span></figcaption>
-        </figure>)}
+        {reviews.map((review, i) => {
+          const query = new URLSearchParams({'reviews[publicId]': review.publicId, 'reviews[businessReviewId]': review.reviewId});
+          const source = reviewsUrl + '?' + query;
+          return <figure key={review.reviewId} className="review-card reveal" style={delay(i)}>
+            <blockquote cite={source}>{review.text}</blockquote>
+            <figcaption><strong>{review.name}</strong><small>{review.date}</small>
+              <a href={source} target="_blank" rel="noopener noreferrer">Отзыв на Яндекс Картах</a>
+            </figcaption>
+          </figure>;
+        })}
       </div>
     </section>
 

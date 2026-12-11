@@ -160,8 +160,8 @@
 .review-card.in:hover { border-color: #6e6049; transform: translateY(-4px); }
 .review-quote { position: absolute; top: -18px; right: 20px; font-size: 140px; line-height: 1; color: #edc7781f; font-weight: 800; pointer-events: none; }
 .review-card blockquote { position: relative; margin: 0; flex: 1; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.5; }
-.review-card figcaption { display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; }
-.review-card figcaption > span:nth-child(2) { display: grid; flex: 1; }
+.review-card figcaption { display: grid; justify-items: start; gap: 5px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; }
+.review-card figcaption a { color: var(--gold); text-underline-offset: 3px; }
 .review-card small { color: var(--muted); font-size: 13px; }
 .avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #2d2a25; border: 1px solid #6e6049; color: #edc778; font-weight: 700; }
 
@@ -351,12 +351,6 @@
 .faq-item summary span::before { content: '+'; }
 
 
-.faq-item summary, .price-matrix summary { cursor: pointer; }
+.faq-item summary { cursor: pointer; }
 .faq-item summary::-webkit-details-marker { display: none; }
-.price-note, .price-matrix caption { color: var(--muted); line-height: 1.5; }
-.price-matrix { margin-block: 24px; }
-.price-matrix summary { color: var(--gold); padding-block: 10px; }
-.price-matrix-scroll { overflow-x: auto; }
-.price-matrix table { border-collapse: collapse; width: 100%; }
-.price-matrix caption { padding: 12px 0; text-align: left; }
-.price-matrix :is(td, th) { padding: 10px; text-align: left; border-bottom: 1px solid var(--line); }
+.price-note { color: var(--muted); line-height: 1.5; }

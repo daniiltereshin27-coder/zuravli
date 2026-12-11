@@ -90,6 +90,11 @@ html.menu-open { overflow: hidden; }
   .site-nav { display: none; }
   .burger { display: block; }
 }
+@media (min-width: 541px) and (max-width: 640px) {
+  .site-header, .site-actions { gap: 8px; }
+  .site-logo { font-size: 14px; gap: 6px; }
+  .site-book { padding-inline: 12px; }
+}
 @media (max-width: 540px) {
   :root { --header-height: 62px; }
   .site-header { gap: 8px; padding-inline: 12px; }
@@ -103,6 +108,12 @@ html.menu-open { overflow: hidden; }
   .burger span:nth-child(2) { top: 20px; }
   .burger span:nth-child(3) { top: 27px; }
   .open .burger span:nth-child(1), .open .burger span:nth-child(3) { top: 20px; }
+}
+
+@media (max-width: 359px) {
+  .site-header { padding-inline: 8px; gap: 4px; }
+  .site-actions { gap: 4px; }
+  .site-book { padding-inline: 10px; }
 }
 
 /* Старые правила style.css для «header» и «header nav» сильнее по специфичности — перебиваем. */

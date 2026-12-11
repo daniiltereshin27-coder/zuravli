@@ -97,7 +97,7 @@ export function ContactsPage({onBook}: {onBook: () => void}) {
               <img src={item.photo} alt="" loading="lazy"/>
               <span className="detailing-copy">
                 <span className="detailing-icon" aria-hidden="true"><item.icon stroke={1.75}/></span>
-                <span className="detailing-tag">{item.tag}</span>
+                {item.tag && <span className="detailing-tag">{item.tag}</span>}
                 <strong>{item.title}</strong>
                 {i === 0 && item.text && <span className="detailing-text">{item.text}</span>}
                 <span className="detailing-more">Подробнее</span>

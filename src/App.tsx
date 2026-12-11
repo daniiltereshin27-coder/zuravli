@@ -1,4 +1,4 @@
-import {Fragment,useEffect,useRef,useState} from 'react';
+import {Fragment,useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {useFilm,mediaDirectory} from './useFilm';
 import {pagePath, service, isContactsPage} from './services';
 import {ContactsPage} from './ContactsPage';
@@ -21,12 +21,19 @@ export function applyPage() {
 }
 type Panel='book'|'contacts';
 const book=()=>dispatchEvent(new Event('zhuravli:book'));
+const mobileLayout = () => window.matchMedia('(max-width: 760px)');
+function subscribeToLayout(notify: () => void) {
+ const media = mobileLayout();
+ media.addEventListener('change', notify);
+ return () => media.removeEventListener('change', notify);
+}
 export function App(){
+ const mobile = useSyncExternalStore(subscribeToLayout, () => mobileLayout().matches, () => false);
  const [path,setPath]=useState(pagePath);
  useEffect(()=>startNavigation(next=>{applyPage();setPath(next)}),[]);
- return <><Header onBook={book} onContacts={()=>dispatchEvent(new Event('zhuravli:contacts'))}/><Fragment key={path}>{isContactsPage()?<ContactsPage onBook={book}/>:<Page/>}</Fragment><BookingDialog/></>;
+ return <><Header mobileMusic={mobile} onBook={book} onContacts={()=>dispatchEvent(new Event('zhuravli:contacts'))}/><Fragment key={path}>{isContactsPage()?<ContactsPage onBook={book}/>:<Page heroMusic={!mobile}/>}</Fragment><BookingDialog/></>;
 }
-function Page(){
+function Page({heroMusic}: {heroMusic: boolean}){
  const {video,scene,state,time,still}=useFilm();
  const showVideo=state==='playing'||state==='paused';
  const final=still||state==='error';
@@ -37,7 +44,7 @@ function Page(){
    <img alt="" fetchPriority="high" src={mediaDirectory()+'/'+(final?'finish':'entry')+'.webp'}/>
  </picture><video className={showVideo?'on':''} ref={video} loop muted playsInline preload="none" aria-hidden="true"/></div>
  <DetailingIntro onEstimate={book} onServices={() => document.getElementById('prices')?.scrollIntoView({behavior: 'smooth'})} />
- <div className="transport"><div className="playback-controls"><MusicControl /></div></div></main>
+ {heroMusic && <div className="transport"><div className="playback-controls"><MusicControl /></div></div>}</main>
  <ProcessArc time={time} started={showVideo} onBook={book} />
  <WashPage onBook={book} page={lookupPage(service?.slug)} /></>;
 }
