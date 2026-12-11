@@ -2,7 +2,8 @@ import {createRoot} from 'react-dom/client';
 import {Fragment,useEffect,useRef,useState} from 'react';
 import {useFilm,mediaDirectory} from './useFilm';
 import {pagePath, service} from './services';
-import {pageTitle, startNavigation} from './navigation';
+import {startNavigation} from './navigation';
+import {applySeo} from './seo';
 import {Header} from './Header';
 import {lookupPage} from './content';
 import {MusicControl} from './MusicControl';
@@ -18,7 +19,7 @@ if (pagePath === '/hero-demo-v1' || pagePath === '/hero-demo-3') url.pathname = 
 url.searchParams.delete('design');
 if (url.href !== location.href) history.replaceState(history.state, '', url);
 function applyPage() {
-  document.title = pageTitle(service);
+  applySeo(service);
   document.documentElement.classList.toggle('home-page', !service);
 }
 applyPage();

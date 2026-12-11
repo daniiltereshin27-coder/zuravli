@@ -74,22 +74,7 @@ export function WashPage({onBook, page}: {onBook: () => void; page: PageContent}
   const root = useRef<HTMLDivElement>(null);
   const [carClass, setCarClass] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
-  const [bar, setBar] = useState(false);
   useReveal(root);
-
-  // Мобильная панель записи: появляется после первого экрана и прячется у финальной формы.
-  useEffect(() => {
-    const cta = document.getElementById('cta-title')!;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const ctaVisible = cta.getBoundingClientRect().top < innerHeight;
-      setBar(scrollY > innerHeight * .9 && !ctaVisible);
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    addEventListener('scroll', onScroll, {passive: true});
-    return () => { removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
-  }, []);
 
   return <div className="wash-page" ref={root}>
     <section className="wash-facts" aria-label="Коротко об услуге">
@@ -224,12 +209,12 @@ export function WashPage({onBook, page}: {onBook: () => void; page: PageContent}
     </section>
 
     <section className="wash-section faq-section" aria-labelledby="faq-title">
-      <Head id="faq-title" title="Частые вопросы" lead="Не нашли ответ? Напишите нам в мессенджер."/>
+      <Head id="faq-title" title={page.faqTitle} lead="Не нашли ответ? Напишите нам в мессенджер."/>
       <div className="faq-list reveal">
         {page.faq.map((item, i) => {
           const open = openFaq === i;
           return <div key={item.q} className={'faq-item' + (open ? ' open' : '')}>
-            <h3><button aria-expanded={open} aria-controls={'faq-' + i} onClick={() => setOpenFaq(open ? -1 : i)}>{item.q}<span aria-hidden="true">+</span></button></h3>
+            <h3><button aria-expanded={open} aria-controls={'faq-' + i} onClick={() => setOpenFaq(open ? -1 : i)}>{item.q}<span aria-hidden="true"/></button></h3>
             <div className="faq-answer" id={'faq-' + i} inert={!open}><div><p>{item.a}</p></div></div>
           </div>;
         })}
@@ -255,9 +240,9 @@ export function WashPage({onBook, page}: {onBook: () => void; page: PageContent}
       <a className="made-by" href="https://allerhand.ru" target="_blank" rel="noopener">Сделано в Allerhand</a>
     </footer>
 
-    <div className={'mobile-bar' + (bar ? ' show' : '')} aria-hidden={!bar}>
+    <div className="mobile-bar show">
       <span className="mobile-bar-label">Связаться<br/>с нами</span>
-      <ContactIcons tabIndex={bar ? 0 : -1}/>
+      <ContactIcons/>
     </div>
   </div>;
 }

@@ -42,7 +42,7 @@
 .detail-photo img { display:block; width:100%; height:100%; object-fit:cover; filter:saturate(.75); }
 .detail-photo::after { content:''; position:absolute; inset:0; background:linear-gradient(0deg,#0d0c0bf5, #100f0d85 38%,transparent 74%); }
 .detail-copy { position:relative; padding:clamp(16px,2vw,38px); }
-.detail-copy h2 { font-size:clamp(19px,2.15vw,38px); line-height:1.1; margin:0 0 .4em; }
+.detail-copy h3 { font-size:clamp(19px,2.15vw,38px); line-height:1.1; margin:0 0 .4em; }
 .detail-copy p { font-size:clamp(13px,1vw,16px); line-height:1.45; color:#e2ded6; margin:0; max-width:44ch; }
 @media(max-width:760px){
   .arc-page #root { --dial-depth:clamp(62px,10vw,78px); }
@@ -57,7 +57,7 @@
   .detail-cards { --overlap: calc(var(--dial-depth) * .8); }
   .detail-photo::after { background:linear-gradient(0deg,#17161455,transparent 45%); }
   .detail-copy { padding:10px 2px 0; }
-  .detail-copy h2 { font-size:clamp(14px,4vw,19px); }
+  .detail-copy h3 { font-size:clamp(14px,4vw,19px); }
   .detail-copy p { font-size:12px; }
 }
 @media(max-width:380px){
@@ -74,7 +74,7 @@
 @media (max-width: 540px) {
   /* На телефоне карточки главной — по одной в ряд, чтобы текст и кнопка были крупными. */
   .detail-cards { grid-template-columns: 1fr; gap: 26px; --photo-height: 62cqw; }
-  .detail-copy h2 { font-size: 21px; }
+  .detail-copy h3 { font-size: 21px; }
   .detail-cta { width: 100%; }
 }
 
@@ -84,6 +84,6 @@
   .detail-card { display: block; }
   .detail-photo::after { background: linear-gradient(0deg, #17161455, transparent 45%); }
   .detail-copy { padding: 16px 2px 0; }
-  .detail-copy h2 { font-size: 22px; }
+  .detail-copy h3 { font-size: 22px; }
   .detail-copy p { font-size: 16px; }
 }

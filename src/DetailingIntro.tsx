@@ -14,8 +14,8 @@ export function DetailingIntro({ onEstimate, onServices }: Props) {
     <div className="copy detailing-intro">
       <p className="location">Красногорск · КП Никольский парк<span className="open-chip"><i aria-hidden="true" />{hours}</span></p>
       {service
-        ? <h1><span className="service-title">{service.name}</span><br />{service.subject}</h1>
-        : <h1><span className="service-title">Мойка и детейлинг</span><br />рядом с домом</h1>}
+        ? <h1><span className="service-title">{service.name}</span>{' '}<br />{service.subject}</h1>
+        : <h1><span className="service-title">Автомойка и детейлинг</span>{' '}<br />рядом с домом</h1>}
       <p className="description">{service?.description ?? <>Ручная мойка <strong className="hero-price">от 650 ₽</strong> за 30 минут. Химчистка, полировка и защита плёнкой в одном боксе.</>}</p>
       <div className="actions">
         <button className="gold" onClick={onEstimate}>{service ? 'Записаться' : 'Записаться на мойку'}</button>

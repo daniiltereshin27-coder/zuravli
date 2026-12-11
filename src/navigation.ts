@@ -8,7 +8,10 @@ import {isSitePage, mediaFor, setPage} from './services';
  */
 type Render = (path: string) => void;
 
-const titles = {home: 'Мойка и детейлинг в Красногорске — Журавли'};
+export const homeMeta = {
+  title: 'Автомойка и детейлинг в Красногорске, КП Никольский парк — Журавли',
+  description: 'Ручная мойка без щёток от 650 ₽ в КП Никольский парк, Красногорск. Запись на время: оставьте машину — напишем, когда готово. Химчистка, полировка, шиномонтаж.',
+};
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 type ViewTransitionDocument = Document & {startViewTransition?: (update: () => Promise<void> | void) => {finished: Promise<void>}};
 
@@ -90,6 +93,3 @@ export function startNavigation(render: Render) {
   addEventListener('popstate', () => void go(new URL(location.href), false));
 }
 
-export function pageTitle(service?: {name: string; subject: string}) {
-  return service ? service.name + ' ' + service.subject + ' в Красногорске — Журавли' : titles.home;
-}
