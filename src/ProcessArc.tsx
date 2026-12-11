@@ -97,7 +97,12 @@ export function ProcessArc({ time, started, onBook }: { time: number; started: b
     </div>
     <div className="detail-cards">
       {cards.map((card, i) => { const cta = card.cta ?? (i === 0 ? 'book' : 'prices'); return <article className="detail-card" key={card.photo}>
-        <div className="detail-photo"><img src={card.src ?? '/media/details/'+card.photo+'.webp'} alt="" width="800" height="391" /></div>
+        <div className="detail-photo">
+          <img src={card.src ?? '/media/details/'+card.photo+'.webp'}
+            srcSet={card.src ? `/media/wash/card-${card.photo}-480.webp 480w, /media/wash/card-${card.photo}-800.webp 800w, ${card.src} 1168w` : undefined}
+            sizes={card.src ? '(max-width: 540px) 92vw, (max-width: 1100px) calc(46vw - 10px), 37.4vw' : undefined}
+            alt="" loading="lazy" decoding="async" width={card.src ? 1168 : 800} height={card.src ? 880 : 391}/>
+        </div>
         <div className="detail-copy"><h2>{card.title}</h2><p>{card.text}</p>
           <button className={cta === 'book' ? 'gold detail-cta' : 'outlined detail-cta'} onClick={() => act(cta)}>{ctaLabel[cta]}</button>
         </div>

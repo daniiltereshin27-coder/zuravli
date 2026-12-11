@@ -18,6 +18,7 @@ export function useFilm() {
 
   useEffect(() => {
     const player = video.current!;
+    const poster = scene.current!.querySelector('picture img') as HTMLImageElement;
     let visible = false;
     let active = true;
     const canPlay = () => active && visible && !document.hidden && !prefersPoster() && !player.error;
@@ -28,7 +29,12 @@ export function useFilm() {
         player.pause();
         return;
       }
-      if (!player.hasAttribute('src')) player.src = filmUrl;
+      // Let the first frame arrive before an autoplay request shares its bandwidth.
+      // A broken poster must still allow video playback.
+      if (!player.hasAttribute('src')) {
+        if (!poster.complete) return;
+        player.src = filmUrl;
+      }
       if (player.paused) void player.play().catch(() => {
         if (active && player.paused && !player.error) setState(player.currentTime ? 'paused' : 'poster');
       });
@@ -48,6 +54,8 @@ export function useFilm() {
       update();
     }, {threshold: 0.25});
 
+    poster.addEventListener('load', update);
+    poster.addEventListener('error', update);
     player.addEventListener('playing', onPlaying);
     player.addEventListener('pause', onPause);
     player.addEventListener('error', onError);
@@ -59,6 +67,8 @@ export function useFilm() {
     return () => {
       active = false;
       observer.disconnect();
+      poster.removeEventListener('load', update);
+      poster.removeEventListener('error', update);
       reducedMotion.removeEventListener('change', update);
       connection?.removeEventListener('change', update);
       document.removeEventListener('visibilitychange', update);

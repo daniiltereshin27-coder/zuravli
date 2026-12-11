@@ -27,7 +27,7 @@ function App(){
  const showVideo=state==='playing'||state==='paused';
  const final=still||state==='error';
  return <><Header onBook={()=>open('book')} onContacts={()=>open('contacts')}/>
- <main><div className="scene" data-service={service?.slug} ref={scene}><picture>{final&&<source media="(max-width:760px)" srcSet={mediaDirectory+'/mobile.webp'}/>}<img alt="" src={mediaDirectory+'/'+(final?'finish':'entry')+'.webp'}/></picture><video className={showVideo?'on':''} ref={video} loop muted playsInline preload="none" aria-hidden="true"/></div>
+ <main><div className="scene" data-service={service?.slug} ref={scene}><picture>{final&&<source media="(max-width:760px)" srcSet={mediaDirectory+'/mobile.webp'}/>}<img alt="" fetchPriority="high" src={mediaDirectory+'/'+(final?'finish':'entry')+'.webp'}/></picture><video className={showVideo?'on':''} ref={video} loop muted playsInline preload="none" aria-hidden="true"/></div>
  <DetailingIntro onEstimate={() => open('book')} onServices={() => document.getElementById('prices')?.scrollIntoView({behavior: 'smooth'})} />
  <div className="transport"><div className="playback-controls"><MusicControl /></div></div></main>
  <ProcessArc time={time} started={showVideo} onBook={() => open('book')} />

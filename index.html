@@ -1,1 +1,33 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#151413"><link rel="icon" href="/drop.svg"><title>Мойка и детейлинг в Красногорске — Журавли</title></head><body style="margin:0;background:#121211"><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#151413">
+  <link rel="icon" href="/drop.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/design-fonts/manrope-cyrillic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/design-fonts/manrope-latin.woff2" crossorigin>
+  <script>
+    // The static host serves this document for every service URL.
+    // Fetch only the poster that this visit will display.
+    {
+      const service = location.pathname.match(/^\/uslugi\/(khimchistka|polirovka|zashchita-plenkoy|shinomontazh)\/?$/);
+      const directory = service ? service[1] : 'v1';
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+      const poster = still ? (matchMedia('(max-width:760px)').matches ? 'mobile' : 'finish') : 'entry';
+      const link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.fetchPriority = 'high';
+      link.href = '/media/' + directory + '/' + poster + '.webp';
+      document.head.append(link);
+    }
+  </script>
+  <title>Мойка и детейлинг в Красногорске — Журавли</title>
+</head>
+<body style="margin:0;background:#121211">
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

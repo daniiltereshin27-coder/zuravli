@@ -1,10 +1,10 @@
 // Порт Compare из Aceternity UI (ui.aceternity.com/components/compare): та же логика hover / drag / autoplay,
 // Tailwind-классы переведены в compare.css, индиго и циан заменены на золото сайта. Добавлено управление стрелками.
-import React, {useCallback, useEffect, useRef, useState} from 'react';
-import {AnimatePresence, motion} from 'motion/react';
+import React, {lazy, Suspense, useCallback, useEffect, useRef, useState} from 'react';
 import {IconDotsVertical} from '@tabler/icons-react';
-import {SparklesCore} from './sparkles';
 import './compare.css';
+
+const SparklesCore = lazy(() => import('./sparkles').then(module => ({default: module.SparklesCore})));
 
 interface CompareProps {
   firstImage?: string;
@@ -36,8 +36,17 @@ export const Compare = ({
   const sliderRef = useRef<HTMLDivElement>(null);
   const autoplayRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const [nearViewport, setNearViewport] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setNearViewport(entry.isIntersecting), {
+      rootMargin: '200px 0px',
+    });
+    observer.observe(sliderRef.current!);
+    return () => observer.disconnect();
+  }, []);
+
   const startAutoplay = useCallback(() => {
-    if (!autoplay) return;
+    if (!autoplay || !nearViewport) return;
     const startTime = Date.now();
     const animate = () => {
       const elapsedTime = Date.now() - startTime;
@@ -46,7 +55,7 @@ export const Compare = ({
       autoplayRef.current = setTimeout(animate, 16);
     };
     animate();
-  }, [autoplay, autoplayDuration]);
+  }, [autoplay, autoplayDuration, nearViewport]);
 
   const stopAutoplay = useCallback(() => {
     if (autoplayRef.current) { clearTimeout(autoplayRef.current); autoplayRef.current = null; }
@@ -97,32 +106,25 @@ export const Compare = ({
       onTouchEnd={() => { if (!autoplay) handleEnd(); }}
       onTouchMove={e => handleMove(e.touches[0].clientX)}
     >
-      <AnimatePresence initial={false}>
-        <motion.div className="ace-compare-line" style={{left: `${sliderXPercent}%`}} transition={{duration: 0}}>
-          <div className="ace-compare-glow wide"/>
-          <div className="ace-compare-glow core"/>
-          <div className="ace-compare-sparkles">
+      <div className="ace-compare-line" style={{left: `${sliderXPercent}%`}}>
+        <div className="ace-compare-glow wide"/>
+        <div className="ace-compare-glow core"/>
+        <div className="ace-compare-sparkles">
+          {nearViewport && <Suspense fallback={null}>
             <SparklesCore background="transparent" minSize={0.4} maxSize={1} particleDensity={1200}
               className="ace-fill" particleColor={sparkleColor}/>
-          </div>
-          {showHandlebar && <div className="ace-compare-handle"><IconDotsVertical size={16}/></div>}
-        </motion.div>
-      </AnimatePresence>
-      <div className="ace-compare-first-wrap">
-        <AnimatePresence initial={false}>
-          {firstImage ? (
-            <motion.div className={cn('ace-compare-first', firstImageClassName)}
-              style={{clipPath: `inset(0 ${100 - sliderXPercent}% 0 0)`}} transition={{duration: 0}}>
-              <img alt={firstAlt} src={firstImage} className={cn('ace-compare-img', firstImageClassName)} draggable={false}/>
-            </motion.div>
-          ) : null}
-        </AnimatePresence>
+          </Suspense>}
+        </div>
+        {showHandlebar && <div className="ace-compare-handle"><IconDotsVertical size={16}/></div>}
       </div>
-      <AnimatePresence initial={false}>
-        {secondImage ? (
-          <motion.img className={cn('ace-compare-img second', secondImageClassname)} alt={secondAlt} src={secondImage} draggable={false}/>
-        ) : null}
-      </AnimatePresence>
+      <div className="ace-compare-first-wrap">
+        {firstImage && <div className={cn('ace-compare-first', firstImageClassName)}
+          style={{clipPath: `inset(0 ${100 - sliderXPercent}% 0 0)`}}>
+          <img alt={firstAlt} src={firstImage} loading="lazy" decoding="async" className={cn('ace-compare-img', firstImageClassName)} draggable={false}/>
+        </div>}
+      </div>
+      {secondImage && <img className={cn('ace-compare-img second', secondImageClassname)} alt={secondAlt}
+        src={secondImage} loading="lazy" decoding="async" draggable={false}/>}
       {children}
     </div>
   );
