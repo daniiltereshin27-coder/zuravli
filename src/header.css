@@ -55,7 +55,8 @@
 .site-menu-contacts .contact-icons { gap: 14px; margin-top: 6px; }
 .site-menu-contacts .contact-icons img, .site-menu-contacts .phone-symbol { width: 40px; height: 40px; }
 .site-menu .gold { width: 100%; min-height: 56px; font-size: 17px; margin-top: auto; }
-html.menu-open, html.menu-open body { overflow: hidden; }
+html.menu-open { overflow: hidden; }
+.site-menu { overscroll-behavior: contain; }
 
 @media (max-width: 1380px) {
   .site-nav-link { padding: 0 12px; font-size: 14px; }
@@ -106,4 +107,17 @@ html.page-swap #root > :not(.site-header) { animation: page-in .62s cubic-bezier
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
   html.page-swap #root > :not(.site-header) { animation: none; }
+}
+
+/* Значки связи — ссылки/кнопки: сбрасываем вид кнопки, оставляем зону нажатия. */
+.contact-icon { display: grid; place-items: center; padding: 0; min-height: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 50%; }
+.contact-icon:focus-visible { outline: 2px solid #fff0cd; outline-offset: 3px; }
+
+/* Нижняя панель на телефоне: связь в одно касание вместо «Цены / Записаться». */
+@media (max-width: 760px) {
+  .mobile-bar { grid-template-columns: auto 1fr; align-items: center; padding: 8px 10px 8px 16px; }
+  .mobile-bar-label { font-size: 13px; line-height: 1.2; color: #d9d3c8; }
+  .mobile-bar .contact-icons { justify-content: flex-end; gap: 10px; }
+  .mobile-bar .contact-icon { width: 48px; height: 48px; border-radius: 12px; background: #24221e; }
+  .mobile-bar .contact-icon img, .mobile-bar .phone-symbol { width: 30px; height: 30px; }
 }

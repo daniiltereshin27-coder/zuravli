@@ -3,6 +3,7 @@ import {crossCards, type PageContent, type Price} from './content';
 import {address, hours, mapsUrl} from './DetailingIntro';
 import {AnimatedNumber, reduceMotion, useReveal} from './motion';
 import {Compare} from './ui/compare';
+import {ContactIcons} from './ContactIcons';
 import {IconCheck, IconHomeHeart, IconMinus} from '@tabler/icons-react';
 import './wash-page.css';
 
@@ -255,8 +256,8 @@ export function WashPage({onBook, page}: {onBook: () => void; page: PageContent}
     </footer>
 
     <div className={'mobile-bar' + (bar ? ' show' : '')} aria-hidden={!bar}>
-      <button className="outlined" tabIndex={bar ? 0 : -1} onClick={scrollToPrices}>Цены</button>
-      <button className="gold" tabIndex={bar ? 0 : -1} onClick={onBook}>Записаться</button>
+      <span className="mobile-bar-label">Связаться<br/>с нами</span>
+      <ContactIcons tabIndex={bar ? 0 : -1}/>
     </div>
   </div>;
 }
