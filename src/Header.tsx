@@ -3,8 +3,8 @@ import {service, services, servicePath} from './services';
 import {ContactIcons} from './ContactIcons';
 import {address, hours, mapsUrl} from './DetailingIntro';
 
-/** Пункты меню: мойка (главная) и страницы услуг. */
-const links = [
+/** Пункты меню: мойка (главная) и страницы услуг. Считаются при каждом рендере — страница меняется без перезагрузки. */
+const getLinks = () => [
   {href: '/', label: 'Мойка', current: !service},
   ...services.map(item => ({href: servicePath(item.slug), label: item.navLabel ?? item.name, current: item === service})),
 ];
@@ -16,15 +16,18 @@ const links = [
  */
 export function Header({onBook, onContacts}: {onBook: () => void; onContacts: () => void}) {
   const [open, setOpen] = useState(false);
+  const links = getLinks();
 
   useEffect(() => {
     document.documentElement.classList.toggle('menu-open', open);
     if (!open) return;
+    const onNavigate = () => setOpen(false);
+    addEventListener('zhuravli:navigate', onNavigate);
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
     const onResize = () => { if (innerWidth > 1180) setOpen(false); };
     addEventListener('keydown', onKey);
     addEventListener('resize', onResize);
-    return () => { removeEventListener('keydown', onKey); removeEventListener('resize', onResize); };
+    return () => { document.documentElement.classList.remove('menu-open'); removeEventListener('zhuravli:navigate', onNavigate); removeEventListener('keydown', onKey); removeEventListener('resize', onResize); };
   }, [open]);
 
   const book = () => { setOpen(false); onBook(); };

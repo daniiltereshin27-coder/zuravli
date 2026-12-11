@@ -1,87 +1,105 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
+/**
+ * Фоновая музыка сайта.
+ *
+ * Плеер один на всю вкладку и живёт вне React: при переходе между страницами
+ * кнопка пересоздаётся, а мелодия продолжает играть с того же места.
+ * Выбор «выключено» хранится в localStorage и действует при переходах,
+ * обновлении страницы и в других вкладках. Позиция трека хранится
+ * в sessionStorage: после обновления страницы мелодия продолжается, а не начинается заново.
+ */
 const preferenceKey = 'zhuravli.music';
+const positionKey = 'zhuravli.music.position';
+const src = '/media/v1/do-ya-thang.mp3';
 
-function musicEnabled() {
-  try {
-    return localStorage.getItem(preferenceKey) !== 'off';
-  } catch {
-    return true;
+function read(storage: () => Storage, key: string) {
+  try { return storage().getItem(key); } catch { return null; }
+}
+function write(storage: () => Storage, key: string, value: string) {
+  try { storage().setItem(key, value); } catch { /* приватный режим: выбор действует до закрытия вкладки */ }
+}
+
+const isEnabled = () => read(() => localStorage, preferenceKey) !== 'off';
+
+type Listener = () => void;
+const listeners = new Set<Listener>();
+const notify = () => listeners.forEach(listener => listener());
+
+let player: HTMLAudioElement | null = null;
+let failed = false;
+
+function savePosition() {
+  if (player && player.currentTime > 0) write(() => sessionStorage, positionKey, String(player.currentTime));
+}
+
+function sync() {
+  if (!player) return;
+  if (!isEnabled() || document.hidden) player.pause();
+  else if (player.paused) void player.play().catch(() => {});
+}
+
+function getPlayer() {
+  if (player) return player;
+  player = new Audio();
+  player.loop = true;
+  player.volume = 0.48;
+  player.preload = 'auto';
+  const saved = Number(read(() => sessionStorage, positionKey));
+  if (saved > 0) {
+    player.addEventListener('loadedmetadata', () => {
+      if (player && saved < player.duration) player.currentTime = saved;
+    }, {once: true});
   }
+  player.src = src;
+  for (const type of ['playing', 'pause', 'ended']) player.addEventListener(type, notify);
+  player.addEventListener('error', () => { failed = true; notify(); });
+
+  // Браузер не даёт включить звук без действия пользователя: начинаем после первого касания,
+  // если музыку не выключили. Касание самой кнопки обрабатывает toggle.
+  const onGesture = (event: Event) => {
+    if ((event.target as Element | null)?.closest?.('.music-button')) return;
+    sync();
+  };
+  document.addEventListener('pointerdown', onGesture, true);
+  document.addEventListener('keydown', onGesture, true);
+  document.addEventListener('visibilitychange', () => { savePosition(); sync(); });
+  addEventListener('pagehide', savePosition);
+  setInterval(() => { if (player && !player.paused) savePosition(); }, 2000);
+  addEventListener('storage', event => {
+    if (event.key === preferenceKey || event.key === null) { sync(); notify(); }
+  });
+  sync();
+  return player;
+}
+
+function toggle() {
+  const audio = getPlayer();
+  // «Играет» — это не только звучащая мелодия, но и включённая, ждущая первого касания.
+  const on = isEnabled() && !audio.paused;
+  write(() => localStorage, preferenceKey, on ? 'off' : 'on');
+  if (on) audio.pause();
+  else void audio.play().catch(() => {});
+  notify();
 }
 
 export function MusicControl() {
-  const audio = useRef<HTMLAudioElement>(null);
-  const button = useRef<HTMLButtonElement>(null);
-  const enabled = useRef(true);
-  const [playing, setPlaying] = useState(false);
-  const [unavailable, setUnavailable] = useState(false);
-
+  const [, force] = useState(0);
   useEffect(() => {
-    const player = audio.current!;
-    player.volume = 0.48;
-    function syncPlayback() {
-      if (!enabled.current || document.hidden) {
-        player.pause();
-      } else if (player.paused) {
-        void player.play().catch(() => {});
-      }
-    }
-
-    function syncPreference() {
-      enabled.current = musicEnabled();
-      syncPlayback();
-    }
-
-    // Browsers that block audible autoplay can allow it after a user gesture.
-    function onGesture(event: Event) {
-      if (!button.current?.contains(event.target as Node)) syncPlayback();
-    }
-    function onStorage(event: StorageEvent) {
-      if (event.key === preferenceKey || event.key === null) syncPreference();
-    }
-
-    syncPreference();
-    document.addEventListener('visibilitychange', syncPlayback);
-    document.addEventListener('click', onGesture);
-    window.addEventListener('storage', onStorage);
-    window.addEventListener('pageshow', syncPreference);
-    return () => {
-      document.removeEventListener('visibilitychange', syncPlayback);
-      document.removeEventListener('click', onGesture);
-      window.removeEventListener('storage', onStorage);
-      window.removeEventListener('pageshow', syncPreference);
-      player.pause();
-    };
+    getPlayer();
+    const listener = () => force(n => n + 1);
+    listeners.add(listener);
+    return () => { listeners.delete(listener); };
   }, []);
 
-  function toggle() {
-    const player = audio.current!;
-    enabled.current = player.paused;
-    try {
-      localStorage.setItem(preferenceKey, enabled.current ? 'on' : 'off');
-    } catch {
-      // The preference still applies to this page when storage is disabled.
-    }
-    if (enabled.current) {
-      void player.play().catch(() => {});
-    } else {
-      player.pause();
-    }
-  }
-
-  const label = unavailable ? 'Музыка недоступна' : playing ? 'Выключить музыку' : 'Включить музыку';
-  return <>
-    <audio ref={audio} src="/media/v1/do-ya-thang.mp3" preload="none" loop
-      onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
-      onError={() => setUnavailable(true)} />
-    <button ref={button} type="button" className="music-button" aria-label={label}
-      disabled={unavailable} onClick={toggle}>
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-        strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M4 9h4l5-4v14l-5-4H4z" />
-        {playing ? <path d="M16 8q4 4 0 8m3-11q6 7 0 14" /> : <path d="m17 10 4 4m0-4-4 4" />}
-      </svg>
-    </button>
-  </>;
+  const playing = Boolean(player && !player.paused);
+  const label = failed ? 'Музыка недоступна' : playing ? 'Выключить музыку' : 'Включить музыку';
+  return <button type="button" className="music-button" aria-label={label} aria-pressed={playing}
+    disabled={failed} onClick={toggle}>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+      strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 9h4l5-4v14l-5-4H4z" />
+      {playing ? <path d="M16 8q4 4 0 8m3-11q6 7 0 14" /> : <path d="m17 10 4 4m0-4-4 4" />}
+    </svg>
+  </button>;
 }

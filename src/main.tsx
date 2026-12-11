@@ -1,7 +1,8 @@
 import {createRoot} from 'react-dom/client';
-import {useRef,useState} from 'react';
+import {Fragment,useEffect,useRef,useState} from 'react';
 import {useFilm,mediaDirectory} from './useFilm';
 import {pagePath, service} from './services';
+import {pageTitle, startNavigation} from './navigation';
 import {Header} from './Header';
 import {lookupPage} from './content';
 import {MusicControl} from './MusicControl';
@@ -16,18 +17,28 @@ const url = new URL(location.href);
 if (pagePath === '/hero-demo-v1' || pagePath === '/hero-demo-3') url.pathname = '/hero-demo';
 url.searchParams.delete('design');
 if (url.href !== location.href) history.replaceState(history.state, '', url);
-if (service) document.title = service.name + ' ' + service.subject + ' в Красногорске — Журавли';
+function applyPage() {
+  document.title = pageTitle(service);
+  document.documentElement.classList.toggle('home-page', !service);
+}
+applyPage();
 document.documentElement.classList.add('arc-page');
-if (!service) document.documentElement.classList.add('home-page');
+history.scrollRestoration = 'manual';
 
 type Panel='book'|'contacts';
 function App(){
+ const [path,setPath]=useState(pagePath);
+ useEffect(()=>startNavigation(next=>{applyPage();setPath(next)}),[]);
+ return <><Header onBook={()=>window.dispatchEvent(new Event('zhuravli:book'))} onContacts={()=>window.dispatchEvent(new Event('zhuravli:contacts'))}/><Fragment key={path}><Page/></Fragment></>;
+}
+function Page(){
  const {video,scene,state,time,still}=useFilm(),[panel,setPanel]=useState<Panel>('book'),[sent,setSent]=useState(false), dialog=useRef<HTMLDialogElement>(null),trigger=useRef<HTMLElement|null>(null);
  function open(p:Panel){if(!dialog.current?.open)trigger.current=document.activeElement as HTMLElement;setPanel(p);setSent(false);dialog.current?.showModal()}
  const showVideo=state==='playing'||state==='paused';
  const final=still||state==='error';
- return <><Header onBook={()=>open('book')} onContacts={()=>open('contacts')}/>
- <main><div className="scene" data-service={service?.slug} ref={scene}><picture>{final&&<source media="(max-width:760px)" srcSet={mediaDirectory+'/mobile.webp'}/>}<img alt="" fetchPriority="high" src={mediaDirectory+'/'+(final?'finish':'entry')+'.webp'}/></picture><video className={showVideo?'on':''} ref={video} loop muted playsInline preload="none" aria-hidden="true"/></div>
+ useEffect(()=>{const b=()=>open('book'),c=()=>open('contacts');addEventListener('zhuravli:book',b);addEventListener('zhuravli:contacts',c);return()=>{removeEventListener('zhuravli:book',b);removeEventListener('zhuravli:contacts',c)}},[]);
+ return <>
+ <main><div className="scene" data-service={service?.slug} ref={scene}><picture>{final&&<source media="(max-width:760px)" srcSet={mediaDirectory()+'/mobile.webp'}/>}<img alt="" fetchPriority="high" src={mediaDirectory()+'/'+(final?'finish':'entry')+'.webp'}/></picture><video className={showVideo?'on':''} ref={video} loop muted playsInline preload="none" aria-hidden="true"/></div>
  <DetailingIntro onEstimate={() => open('book')} onServices={() => document.getElementById('prices')?.scrollIntoView({behavior: 'smooth'})} />
  <div className="transport"><div className="playback-controls"><MusicControl /></div></div></main>
  <ProcessArc time={time} started={showVideo} onBook={() => open('book')} />

@@ -91,5 +91,20 @@ export const services = [
 ];
 
 export const servicePath = (slug: string) => '/uslugi/' + slug;
-export const pagePath = location.pathname.replace(/\/$/, '');
-export const service = services.find(item => servicePath(item.slug) === pagePath);
+const normalize = (path: string) => path.replace(/\/$/, '');
+const findService = (path: string) => services.find(item => servicePath(item.slug) === path);
+
+/** Текущая страница. Live-binding: модули, импортирующие service, видят новое значение после setPage. */
+export let pagePath = normalize(location.pathname);
+export let service = findService(pagePath);
+
+/** Страница сайта, которую можно открыть без перезагрузки: главная или страница услуги. */
+export const isSitePage = (path: string) => { const p = normalize(path); return p === '' || Boolean(findService(p)); };
+
+export function setPage(path: string) {
+  pagePath = normalize(path);
+  service = findService(pagePath);
+}
+
+/** Каталог с постером и видео первого экрана для страницы. */
+export const mediaFor = (path: string) => { const s = findService(normalize(path)); return s ? '/media/' + s.slug : '/media/v1'; };

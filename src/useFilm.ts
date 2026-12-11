@@ -1,8 +1,8 @@
 import {useEffect, useRef, useState} from 'react';
 import {service} from './services';
 
-export const mediaDirectory = service ? '/media/' + service.slug : '/media/v1';
-const filmUrl = service ? mediaDirectory + '/process.mp4' : '/media/v3/process.mp4';
+export const mediaDirectory = () => service ? '/media/' + service.slug : '/media/v1';
+const filmUrl = () => service ? mediaDirectory() + '/process.mp4' : '/media/v3/process.mp4';
 type State = 'poster' | 'playing' | 'paused' | 'error';
 type Connection = EventTarget & {saveData?: boolean};
 const connection = (navigator as Navigator & {connection?: Connection}).connection;
@@ -33,7 +33,7 @@ export function useFilm() {
       // A broken poster must still allow video playback.
       if (!player.hasAttribute('src')) {
         if (!poster.complete) return;
-        player.src = filmUrl;
+        player.src = filmUrl();
       }
       if (player.paused) void player.play().catch(() => {
         if (active && player.paused && !player.error) setState(player.currentTime ? 'paused' : 'poster');
