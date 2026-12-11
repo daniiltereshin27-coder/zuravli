@@ -107,7 +107,9 @@ export let pagePath = normalize(location.pathname);
 export let service = findService(pagePath);
 
 /** Страница сайта, которую можно открыть без перезагрузки: главная или страница услуги. */
-export const isSitePage = (path: string) => { const p = normalize(path); return p === '' || Boolean(findService(p)); };
+export const contactsPath = '/kontakty';
+export const isSitePage = (path: string) => { const p = normalize(path); return p === '' || p === contactsPath || Boolean(findService(p)); };
+export const isContactsPage = () => pagePath === contactsPath;
 
 export function setPage(path: string) {
   pagePath = normalize(path);

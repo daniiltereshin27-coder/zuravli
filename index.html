@@ -14,7 +14,8 @@
     {
       const service = location.pathname.match(/^\/uslugi\/(khimchistka|polirovka|zashchita-plenkoy|shinomontazh)\/?$/);
       const directory = service ? service[1] : 'v1';
-      const still = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+      const contacts = /^\/kontakty\/?$/.test(location.pathname);
+      const still = contacts || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
       const poster = still ? (matchMedia('(max-width:760px)').matches ? 'mobile' : 'finish') : 'entry';
       const link = document.createElement('link');
       link.rel = 'preload';

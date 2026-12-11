@@ -97,3 +97,42 @@ html .contact-icons > * { transition: transform .22s cubic-bezier(.2, .8, .2, 1)
 @media (hover: hover) {
   html .contact-icons > :hover { transform: scale(1.18); position: relative; z-index: 1; }
 }
+
+/* ── Читабельность, 2-й проход (12.12.2026): крупнее мелкие подписи, светлее приглушённый текст ── */
+/* Дополнительные услуги: длинный список с ценами — крупнее строки, цены и «от». */
+html .extras-head p { font-size: 17px; }
+html .extras-group h4 { font-size: 21px; margin-bottom: 10px; }
+html .extras-group li { padding: 14px 0; font-size: 18px; line-height: 1.35; }
+html .extras-group li b { font-size: 18px; }
+html .extras-group li b small { font-size: 15px; }
+/* Тарифы: что входит — чуть крупнее; «не входит» светлее, но всё ещё вторично. */
+html .package-features li { font-size: 17px; }
+html .package-features .off { color: #a49d91; }
+html .package-head p { font-size: 17px; }
+/* Карточки под шкалой и подписи фактов. */
+html .detail-copy p { font-size: clamp(16px, 1.15vw, 18px); }
+html .wash-facts > * > span { font-size: clamp(16px, 1.05vw, 17px); }
+html .faq-answer p { font-size: clamp(17px, 1.2vw, 19px); line-height: 1.55; }
+html .price-badge { font-size: 14px; letter-spacing: .02em; padding: 5px 14px; }
+html .detailing-tag { font-size: 15px; }
+html .route-steps span { font-size: 17px; }
+html .dial-caption { font-size: clamp(15px, 1.05vw, 17px); }
+
+@media (max-width: 760px) {
+  /* Крупные заголовки на узком экране: свободнее между буквами. */
+  html .wash-section h2 { letter-spacing: -.03em; }
+  html .copy h1 { letter-spacing: -.035em; }
+  html .dial-caption { font-size: 12.5px; }
+  html .detail-copy p { font-size: 16px; }
+  html .extras-group li, html .extras-group li b { font-size: 17px; }
+  html .review-card blockquote { font-size: 17px; }
+  html .section-lead { font-size: 17px; }
+  html .mobile-bar-label { font-size: 14px; }
+  html .detailing-tag { font-size: 14px; }
+}
+/* Подписи на дуге повернуты: их рамка выступает за край экрана на пару пикселей. */
+@media (max-width: 760px) {
+  html .process-showcase { overflow-x: clip; }
+  html .dial-labels li:last-child .dial-caption { translate: -5px 0; }
+  html .dial-labels li:first-child .dial-caption { translate: 5px 0; }
+}

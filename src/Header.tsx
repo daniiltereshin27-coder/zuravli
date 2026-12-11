@@ -1,20 +1,21 @@
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
-import {service, services, servicePath} from './services';
+import {service, services, servicePath, contactsPath, isContactsPage} from './services';
 import {ContactIcons} from './ContactIcons';
 import {address, hours, mapsUrl} from './DetailingIntro';
 
 /** Пункты меню: мойка (главная) и страницы услуг. Считаются при каждом рендере — страница меняется без перезагрузки. */
 const getLinks = () => [
-  {href: '/', label: 'Мойка', current: !service},
+  {href: '/', label: 'Мойка', current: !service && !isContactsPage()},
   ...services.map(item => ({href: servicePath(item.slug), label: item.navLabel ?? item.name, current: item === service})),
+  {href: contactsPath, label: 'Контакты', current: isContactsPage()},
 ];
 
-function PillNav({onContacts}: {onContacts: () => void}) {
+function PillNav() {
   const links = getLinks();
   const nav = useRef<HTMLElement>(null);
   const [hovered, setHovered] = useState<HTMLElement | null>(null);
   const [focused, setFocused] = useState<HTMLElement | null>(null);
-  const current = service?.slug;
+  const current = isContactsPage() ? 'contacts' : service?.slug;
 
   useLayoutEffect(() => {
     const bar = nav.current!;
@@ -42,7 +43,6 @@ function PillNav({onContacts}: {onContacts: () => void}) {
     <span className="nav-glider" aria-hidden="true"/>
     {links.map(l => <a key={l.href} className="site-nav-link" href={l.href}
       aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
-    <button className="site-nav-link" onClick={onContacts}>Контакты</button>
   </nav>;
 }
 
@@ -74,7 +74,7 @@ export function Header({onBook, onContacts}: {onBook: () => void; onContacts: ()
       <img src="/icons/zhuravli-crane.svg" width="46" height="45" alt=""/>
       <span>ЖУРАВЛИ</span>
     </a>
-    <PillNav onContacts={onContacts}/>
+    <PillNav/>
     <div className="site-actions">
       <ContactIcons/>
       <button className="outlined site-book" onClick={onBook}>Записаться</button>

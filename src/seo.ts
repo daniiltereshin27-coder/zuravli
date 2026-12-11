@@ -1,5 +1,5 @@
 import {homeMeta} from './navigation';
-import {servicePath, type services} from './services';
+import {servicePath, contactsPath, isContactsPage, type services} from './services';
 import {lookupPage} from './content';
 import {address, mapsUrl} from './DetailingIntro';
 
@@ -11,11 +11,25 @@ function setMeta(attr: 'name' | 'property', key: string, value: string) {
   el.content = value;
 }
 
+export const contactsMeta = {
+  title: 'Контакты автомойки «Журавли» в Красногорске: адрес и режим работы',
+  description: `Автомойка и детейлинг «Журавли»: Красногорск, КП Никольский парк, ${address}. Работаем ежедневно до 21:00. Маршрут, запись на время, связь в мессенджерах.`,
+};
+
+const businessNode = (id: string, image: string) => ({
+    '@type': 'AutoWash', '@id': id, name: 'Журавли', url: location.origin + '/', image,
+    description: homeMeta.description,
+    address: {'@type': 'PostalAddress', streetAddress: address + ', КП Никольский парк', addressLocality: 'Красногорск', addressRegion: 'Московская область', addressCountry: 'RU'},
+    geo: {'@type': 'GeoCoordinates', latitude: 55.845219, longitude: 37.251905},
+    hasMap: mapsUrl,
+  });
+
 /** Title, description, canonical, Open Graph и Schema.org для текущей страницы. */
 export function applySeo(service: Service) {
-  const title = service ? service.seoTitle : homeMeta.title;
-  const description = service ? service.seoDescription : homeMeta.description;
-  const url = location.origin + (service ? servicePath(service.slug) : '/');
+  const contacts = isContactsPage();
+  const title = contacts ? contactsMeta.title : service ? service.seoTitle : homeMeta.title;
+  const description = contacts ? contactsMeta.description : service ? service.seoDescription : homeMeta.description;
+  const url = location.origin + (contacts ? contactsPath : service ? servicePath(service.slug) : '/');
   const image = location.origin + '/media/' + (service ? service.slug : 'v1') + '/finish.webp';
   document.title = title;
   setMeta('name', 'description', description);
@@ -35,14 +49,8 @@ export function applySeo(service: Service) {
   const business = location.origin + '/#business';
   const data = {
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'AutoWash', '@id': business, name: 'Журавли', url: location.origin + '/', image,
-        description: homeMeta.description,
-        address: {'@type': 'PostalAddress', streetAddress: address + ', КП Никольский парк', addressLocality: 'Красногорск', addressRegion: 'Московская область', addressCountry: 'RU'},
-        geo: {'@type': 'GeoCoordinates', latitude: 55.845219, longitude: 37.251905},
-        hasMap: mapsUrl,
-      },
+    '@graph': contacts ? [businessNode(business, image), {'@type': 'ContactPage', name: title, description, url, about: {'@id': business}}] : [
+      businessNode(business, image),
       {
         '@type': 'Service', name: service ? service.name + ' ' + service.subject : 'Мойка автомобиля',
         description, url, provider: {'@id': business}, areaServed: 'Красногорск',
